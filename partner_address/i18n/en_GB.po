@@ -1,0 +1,257 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_address
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0-20230131\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-02-11 06:16+0000\n"
+"PO-Revision-Date: 2023-02-11 14:23+0800\n"
+"Last-Translator: 保定-粉刷匠 <992102498@qq.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"X-Generator: Poedit 2.4.3\n"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__create_uid
+#: model:ir.model.fields,field_description:partner_address.field_all_county__create_uid
+#: model:ir.model.fields,field_description:partner_address.field_country__create_uid
+#: model:ir.model.fields,field_description:partner_address.field_country_state__create_uid
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__create_uid
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__create_date
+#: model:ir.model.fields,field_description:partner_address.field_all_county__create_date
+#: model:ir.model.fields,field_description:partner_address.field_country__create_date
+#: model:ir.model.fields,field_description:partner_address.field_country_state__create_date
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__create_date
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__display_name
+#: model:ir.model.fields,field_description:partner_address.field_all_county__display_name
+#: model:ir.model.fields,field_description:partner_address.field_country__display_name
+#: model:ir.model.fields,field_description:partner_address.field_country_state__display_name
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__display_name
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__id
+#: model:ir.model.fields,field_description:partner_address.field_all_county__id
+#: model:ir.model.fields,field_description:partner_address.field_country__id
+#: model:ir.model.fields,field_description:partner_address.field_country_state__id
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__id
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__id
+msgid "ID"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city____last_update
+#: model:ir.model.fields,field_description:partner_address.field_all_county____last_update
+#: model:ir.model.fields,field_description:partner_address.field_country____last_update
+#: model:ir.model.fields,field_description:partner_address.field_country_state____last_update
+#: model:ir.model.fields,field_description:partner_address.field_partner_address____last_update
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__write_uid
+#: model:ir.model.fields,field_description:partner_address.field_all_county__write_uid
+#: model:ir.model.fields,field_description:partner_address.field_country__write_uid
+#: model:ir.model.fields,field_description:partner_address.field_country_state__write_uid
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__write_uid
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__write_date
+#: model:ir.model.fields,field_description:partner_address.field_all_county__write_date
+#: model:ir.model.fields,field_description:partner_address.field_country__write_date
+#: model:ir.model.fields,field_description:partner_address.field_country_state__write_date
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__write_date
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__qq
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__qq
+msgid "QQ"
+msgstr ""
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__supervisor_id
+msgid "上级"
+msgstr "Parent"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__county_ids
+msgid "下辖县/市"
+msgstr "Sub-prefectures/cities"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_country_state__city_ids
+msgid "下辖市/区"
+msgstr "Subordinate municipality / district"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_partner
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__partner_id
+msgid "业务伙伴"
+msgstr "Partners"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__child_ids
+msgid "业务伙伴地址"
+msgstr "Partner Address"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__town
+msgid "乡镇"
+msgstr "Township"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__company_id
+#: model:ir.model.fields,field_description:partner_address.field_all_county__company_id
+#: model:ir.model.fields,field_description:partner_address.field_country__company_id
+#: model:ir.model.fields,field_description:partner_address.field_country_state__company_id
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__company_id
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__company_id
+msgid "公司"
+msgstr "Company"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__county_id
+#: model:ir.model.fields,field_description:partner_address.field_state_city_county__county_id
+msgid "区县"
+msgstr "District"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_all_county
+msgid "县/市/区"
+msgstr "County/city/district"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_city__city_name
+#: model:ir.model.fields,field_description:partner_address.field_all_county__county_name
+#: model:ir.model.fields,field_description:partner_address.field_country_state__name
+msgid "名称"
+msgstr "Name"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_country
+#: model:ir.model.fields,field_description:partner_address.field_country_state__country_id
+msgid "国家"
+msgstr "Country"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_country__name
+msgid "国家名"
+msgstr "Country Name"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_all_city
+#: model:ir.model.fields,field_description:partner_address.field_all_county__city_id
+msgid "地级市"
+msgstr "Prefecture-level City"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__note
+msgid "备注"
+msgstr "Note"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__gone
+#: model_terms:ir.ui.view,arch_db:partner_address.customer_address_form_inherit
+#: model_terms:ir.ui.view,arch_db:partner_address.supplier_address_form_inherit
+msgid "已离职"
+msgstr "Already Terminated"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__phone
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__phone
+msgid "座机"
+msgstr "Phone"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__mobile
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__mobile
+msgid "手机"
+msgstr "Mobile Phone"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_all_county__description
+msgid "描述"
+msgstr "Description"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_country_state
+#: model:ir.model.fields,field_description:partner_address.field_all_city__province_id
+msgid "省/直辖市/自治区"
+msgstr "State/Province"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_country_state__code
+msgid "编号"
+msgstr "Code"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__job
+msgid "职务"
+msgstr "Position"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__contact
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__contact
+#: model_terms:ir.ui.view,arch_db:partner_address.customer_address_form_inherit
+#: model_terms:ir.ui.view,arch_db:partner_address.supplier_address_form_inherit
+msgid "联系人"
+msgstr "Contacts"
+
+#. module: partner_address
+#: model:ir.model,name:partner_address.model_partner_address
+msgid "联系人地址"
+msgstr "Contact Address"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__address_func
+msgid "联系人类型"
+msgstr "Contact Type"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__detail_address
+msgid "详细地址"
+msgstr "Full address"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner__address
+msgid "送货地址"
+msgstr "Shipping Address"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__email
+msgid "邮箱"
+msgstr "Mailbox"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__department
+msgid "部门"
+msgstr "Department"
+
+#. module: partner_address
+#: model:ir.model.fields,field_description:partner_address.field_partner_address__is_default_add
+msgid "默认收货人"
+msgstr "Default Consignee"
