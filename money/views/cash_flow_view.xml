@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+            <record id="cash_flow_template_list" model="ir.ui.view">
+                <field name="name">cash.flow.template.list</field>
+                <field name="model">cash.flow.template</field>
+                <field name="arch" type="xml">
+                    <list string="现金流量表模板">
+                        <field name="sequence" invisible="1"/>
+                        <field name="name"/>
+                        <field name="line_num"/>
+                        <field name="line_type"/>
+                    </list>
+                </field>
+            </record>
+
+            <record id="cash_flow_template_form" model="ir.ui.view">
+                <field name="name">cash.flow.template.form</field>
+                <field name="model">cash.flow.template</field>
+                <field name="arch" type="xml">
+                    <form string="现金流量表模板">
+                        <group>
+                          <field name="name"/>
+                          <field name="line_num"/>
+                          <field name="line_type"/>
+                        </group>
+                        <group>
+                        <field name="category_ids" invisible="line_type != 'category'" >
+                           <list string="收支类别" editable="bottom">
+                              <field name="name"/>
+                           </list>
+                        </field>
+                        <field name="begin_ids" invisible="line_type !='begin'">
+                           <list string="期初科目" editable="bottom">
+                              <field name="name"/>
+                           </list>
+                        </field>
+                        <field name="end_ids" invisible="line_type != 'end'">
+                           <list string="期末科目" editable="bottom">
+                              <field name="name"/>
+                           </list>
+                        </field>
+                        <field name="plus_ids" invisible="line_type != 'lines'">
+                           <list string="+表行" editable="bottom">
+                              <field name="name"/>
+                           </list>
+                        </field>
+                        <field name="nega_ids" invisible="line_type != 'lines'">
+                           <list string="-表行" editable="bottom">
+                              <field name="name"/>
+                           </list>
+                        </field>
+                        </group>
+                    </form>
+               </field>
+            </record>
+            <record id="action_cash_flow_template" model="ir.actions.act_window">
+                <field name="name">现金流量表模板</field>
+                <field name="res_model">cash.flow.template</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="view_mode">list,form</field>
+                <field name="view_id" ref="cash_flow_template_list"/>
+            </record> 
+            <menuitem id='menu_cash_flow_template' action='action_cash_flow_template' parent='finance.finance_setting_menu' groups="base.group_no_one" sequence='90'/>
+
+            <record id="cash_flow_statement_list" model="ir.ui.view">
+                <field name="name">cash.flow.statement.list</field>
+                <field name="model">cash.flow.statement</field>
+                <field name="arch" type="xml">
+                    <list string="现金流量表" create="false">
+                        <field name="name"/>
+                        <field name="line_num"/>
+                        <field name="year_amount"/>
+                        <field name="amount"/>
+                    </list>
+                </field>
+            </record>
+                    <!--付款方式，菜单放在资金模块下-->
+		<record id="pay_method_list" model="ir.ui.view">
+			<field name="name">pay.method.list</field>
+			<field name="model">pay.method</field>
+			<field name="arch" type="xml">
+				<list editable="top" string="付款方式">
+					<field name="name" required="1"/>
+					<field name="add_months"/>
+					<field name="add_days"/>
+				</list>
+			</field>
+		</record>
+		<record id="pay_method_action" model="ir.actions.act_window">
+			<field name="name">付款方式</field>
+			<field name="res_model">pay.method</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="view_mode">list</field>
+		</record>
+    </data>
+</odoo>
