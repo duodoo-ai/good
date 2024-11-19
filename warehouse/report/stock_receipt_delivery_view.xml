@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id='report_stock_receipt_delivery_list' model='ir.ui.view'>
+            <field name='name'>report.stock.receipt.delivery.list</field>
+            <field name='model'>report.stock.receipt.delivery</field>
+            <field name='arch' type='xml'>
+                <list string='商品收发汇总表' create="0" delete="0" edit="0" default_order="warehouse desc,date desc,code,attribute">
+                    <field name='warehouse' groups='warehouse.multi_warehouse_groups'  optional="show"/>
+                    <field name='goods_class' optional="show"/>
+                    <field name='code' optional="show"/>
+                    <field name='goods'  optional="show"/>
+
+                    <field name='attribute' groups='goods.multi_attrs_groups'  optional="show"/>
+                    <!--期初库存数量-->
+                    <field name='goods_qty_begin' sum="1"  optional="show"/>
+                    <!--各项入库库存数量-->
+                    <field name='goods_buy_receipt' sum="1"  optional="show"/>
+                    <field name='goods_in_others' sum="1"  optional="show"/>
+                    <field name='goods_in_inventory' sum="1"  optional="show"/>
+                    <field name='goods_delivery_return' sum="1"  optional="show"/>
+                    <field name='goods_assembly_in' sum="1"  optional="show"/>
+                    <field name='goods_internal_in' sum="1"  optional="show"/>
+                    <field name='goods_qty_in' sum="1"  optional="show"/>
+
+                    <!--各项出库库存数量-->
+                    <field name='goods_delivery_sell' sum="1"  optional="show"/>
+                    <field name='goods_out_others' sum="1"  optional="show"/>
+                    <field name='goods_out_inventory' sum="1"  optional="show"/>
+                    <field name='goods_receipt_return' sum="1"  optional="show"/>
+                    <field name='goods_assembly_out' sum="1"  optional="show"/>
+                    <field name='goods_internal_out' sum="1"  optional="show"/>
+                    <field name='goods_qty_out' sum="1" optional="show"/>
+
+                    <!--期末库存数量-->
+                    <field name='goods_qty_end' sum="1"  optional="show"/>
+                    <field name='uom'  optional="show"/>
+
+					<field name='cost_begin' groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_buy_receipt' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_in_inventory' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_in_others' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_assembly_in' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_in' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+
+                    <field name='cost_internal_in' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+
+                    <field name='cost_delivery_sell' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_out_others' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_out_inventory' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_receipt_return' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_assembly_out' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_internal_out' sum="1" groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_out' groups='goods.view_cost_groups' optional="hide"/>
+                    <field name='cost_end' groups='goods.view_cost_groups' optional="hide"/>
+                    <button name="find_source_move_line" type="object" string="查看库存调拨明细" icon="fa-search"/>
+                    <field name='id' optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id='report_stock_receipt_delivery_search' model='ir.ui.view'>
+            <field name='name'>report.stock.receipt.delivery.search</field>
+            <field name='model'>report.stock.receipt.delivery</field>
+            <field name='arch' type='xml'>
+                <search string='商品收发汇总表' >
+                    <field name='goods' string='商品' filter_domain="[('goods', 'ilike', self)]" />
+                    <field name='code' string='编码' filter_domain="[('code', 'ilike', self)]" />
+                    <field name='warehouse' string='仓库' filter_domain="[('warehouse', 'ilike', self)]" />
+                    <field name='uom' string='单位' filter_domain="[('uom', 'ilike', self)]" />
+
+                    <group string="分组">
+                        <filter name="by_goods" string="商品" domain="[]" context="{'group_by':'goods'}"/>
+                        <filter name="by_code" string="编码" domain="[]" context="{'group_by':'code'}"/>
+                        <filter name="by_att" string="属性" domain="[]" context="{'group_by': 'attribute'}" groups='goods.multi_attrs_groups'/>
+                        <filter name="by_wh" string="仓库" domain="[]" context="{'group_by': 'warehouse'}" groups='warehouse.multi_warehouse_groups'/>
+
+                        <filter name="by_uom" string="单位" context="{'group_by': 'uom'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

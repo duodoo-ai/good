@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="qc_rule_list" model="ir.ui.view">
+            <field name="name">qc.rule.list</field>
+            <field name="model">qc.rule</field>
+            <field name="arch" type="xml">
+                <list string='质检规则' editable='bottom'>
+                    <field name='move_type' required='1'/>
+                    <field name='warehouse_id' required='1'/>
+                    <field name='warehouse_dest_id' required='1'/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>
