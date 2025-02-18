@@ -22,6 +22,9 @@
                     </div>
                 </xpath>
                 <field name="barcode" position="after">
+                    <field name='max_stock_qty'/>
+                    <field name="min_stock_qty"/>
+                    <field name='net_weight' groups="warehouse.manager_net_weight_group"/>
                     <field name='current_qty'/>
                     <field name='incoming_ids'>
                         <list string="即将入库">
@@ -38,17 +41,11 @@
                         </list>
                     </field>
                     <field name='available_qty'/>
-
-                    <field name='max_stock_qty'/>
-                    <field name='net_weight' groups="warehouse.manager_net_weight_group"/>
                 </field>
                 <field name="tax_rate" position="after">
                     <field name="moq"/>
                     <field name="sell_lead_time"/>
                     <field name="excess"/>
-                </field>
-                <field name="cost" position="after">
-                    <field name="min_stock_qty"/>
                 </field>
             </field>
         </record>
@@ -377,9 +374,9 @@
                     <field name='expiration_date' groups='warehouse.group_expiration_date'  optional="show"/>
                     <field name='line_net_weight' sum="净重合计" groups="warehouse.manager_net_weight_group" optional="show"/>
                     <field name='note' string='备注'  optional="show"/>
-                    <field name='using_attribute' invisible='1'  optional="show"/>
-                    <field name='using_batch' invisible='1'  optional="show"/>
-                    <field name='force_batch_one' invisible='1'  optional="show"/>
+                    <field name='using_attribute' column_invisible='1'/>
+                    <field name='using_batch' column_invisible='1'/>
+                    <field name='force_batch_one' column_invisible='1'/>
                     <field name="move_id" optional="hide"/>
                     <field name="bill_date" optional="hide"/>
                     <field name="bill_finance_category_id" optional="hide"/>
@@ -590,7 +587,7 @@
                                        invisible="type!='others'" required="type=='others'"/>
                                 <field name='warehouse_dest_id'/>
                                 <field name='voucher_id'/>
-                                <field name='warehouse_id' invisible='1'/>
+                                <field name='warehouse_id' invisible='1' force_save="1"/>
                             </group>
                         </group>
                         <notebook>

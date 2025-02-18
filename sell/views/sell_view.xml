@@ -35,6 +35,7 @@
             		<header>
             			<button name='sell_order_done' invisible="state=='done'" string='确认' type='object' class='oe_highlight'/>
             			<button name="sell_order_draft" invisible="state=='draft'" string="撤销" type="object"/>
+                        <button name="action_cancel" invisible="state=='cancel'" string="作废" type="object"/>
 						<field name='state' widget='statusbar' statusbar_visible="draft,done"/>
             		</header>
             		<sheet>

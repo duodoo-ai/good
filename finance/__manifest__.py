@@ -33,6 +33,7 @@
         'security/ir.model.access.csv',
         'data/finance_voucher_data.xml',
         'data/finance_period_data.xml',
+        'data/finance_account_data.xml',
         'report/report_voucher.xml',
         'views/res_config_view.xml',
         'views/finance_conf.xml',
@@ -47,7 +48,6 @@
         'views/exchange.xml',
     ],
     'demo': [
-        'data/finance_account_data.xml',
         'data/finance_demo.xml',
     ],
 }

@@ -300,7 +300,6 @@
                     <field name="name" optional="show"/>
                     <field name="manager_id" optional="show"/>
                     <field name="parent_id" optional="show"/>
-                    <field name='active' optional="show"/>
                 </list>
             </field>
         </record>
@@ -362,7 +361,6 @@
                 <list string="职位">
                     <field name="name"/>
                     <field name="department_id"/>
-                    <field name='active'  invisible='1'/>
                 </list>
             </field>
         </record>

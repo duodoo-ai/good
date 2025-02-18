@@ -8,8 +8,8 @@
 
 		<!--根菜单-->
 		<menuitem id='setting_menu' name='配置' groups="core.master_groups" web_icon="core,static/description/icon.png" sequence='9999'/>
-		<menuitem id='config_data_menu' name='基本配置' parent='setting_menu' sequence='20'/>
-		<menuitem id='system_menu' name='高级配置' parent='setting_menu' sequence='30'/>
+		<menuitem id='config_data_menu' name='基本配置' parent='base.menu_administration' sequence='20'/>
+		<menuitem id='system_menu' name='地址配置' parent='base.menu_administration' sequence='30'/>
 
 		<!--类别-->
 		<record id="core_category_list" model="ir.ui.view">
@@ -145,20 +145,6 @@
 				</xpath>
 			</field>
 		</record>
-		<record id="company_action" model="ir.actions.act_window">
-			<field name="name">公司</field>
-			<field name="res_model">res.company</field>
-			<field name="type">ir.actions.act_window</field>
-			
-			<field name="view_mode">form</field>
-			<field name="res_id">1</field>
-		</record>
-		<record id="company_action_view_form" model="ir.actions.act_window.view">
-			<field name="view_mode">form</field>
-			<field name="view_id" ref="company_form"/>
-			<field name="act_window_id" ref="company_action"/>
-		</record>
-		<menuitem id='company_menu' name='公司' action='company_action' parent='system_menu' sequence='10'/>
 		<!--单位，菜单放在仓库模块下-->
 		<record id="uom_list" model="ir.ui.view">
 			<field name="name">uom.list</field>
@@ -166,7 +152,6 @@
 			<field name="arch" type="xml">
 				<list editable="top" string="单位">
 					<field name="name"/>
-					<field name='active'  invisible='1'/>
 				</list>
 			</field>
 		</record>
@@ -226,14 +211,14 @@
 							</h1>
 						</div>
 						<group>
-							<group string="基本信息">
+							<group>
+								<field name="code"/>
 								<field name="main_mobile"/>
 								<field name="main_contact"/>
 								<field name="date_qualify" invisible='1'/>
 								<field name="days_qualify" invisible='1'/>
 							</group>
-							<group string="管理信息">
-								<field name="code"/>
+							<group>
 								<field name="priority" widget="priority"/>
 								<field name="c_category_id" required="1" context="{'default_type': 'customer'}" options="{'no_quick_create': True}"/>
 								<field name="responsible_id"/>
@@ -287,7 +272,6 @@
 					<field name="c_category_id"/>
 					<field name="priority"/>
 					<field name="main_mobile"/>
-					<field name='active'  invisible='1'/>
 					<field name="receivable" sum='sum'/>
 				</list>
 			</field>
@@ -346,12 +330,12 @@
 							</h1>
 						</div>
 						<group>
-							<group string="基本信息">
+							<group>
+								<field name="code"/>
 								<field name="main_mobile"/>
 								<field name="main_contact"/>
 							</group>
-							<group string="管理信息">
-								<field name="code"/>
+							<group>
 								<field name='supp_priority' widget='priority'/>
 								<field name="s_category_id" required="1" context="{'default_type': 'supplier'}" options="{'no_quick_create': True}"/>
 								<field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" context="{'default_type': 'partner_tag'}"/>
@@ -395,11 +379,10 @@
 			<field name="model">partner</field>
 			<field name="arch" type="xml">
 				<list string="供应商">
-					<field name="s_category_id" required="1"/>
 					<field name="code"/>
-					<field name="main_mobile"/>
-					<field name='active' invisible='1'/>
 					<field name="name"/>
+					<field name="s_category_id" required="1"/>
+					<field name="main_mobile"/>
 					<field name="payable" sum='sum'/>
 				</list>
 			</field>
@@ -444,8 +427,6 @@
 			<field name="view_id" ref="supplier_address_form"/>
 			<field name="act_window_id" ref="vendor_action"/>
 		</record>
-		<!--用户-->
-		<menuitem id='users_menu' name="用户" action='base.action_res_users' parent='config_data_menu' sequence='1' groups="base.group_erp_manager"/>
 		<!--账户，菜单放在资金模块下-->
 		<record id="bank_account_list" model="ir.ui.view">
 			<field name="name">bank.account.list</field>
@@ -453,9 +434,9 @@
 			<field name="arch" type="xml">
 				<list editable="top" string="账户">
 					<field name="name"/>
+					<field name="bank_name"/>
 					<field name="num"/>
 					<field name="balance" sum='sum'/>
-				    <field name='active' invisible='1'/>
 				</list>
 			</field>
 		</record>
@@ -558,6 +539,18 @@
                 </field>
             </field>
         </record>
+		<!-- 应用窗体默认显示GoodeRP的模块 -->
+		<record id="view_module_filter_inherit" model="ir.ui.view">
+			<field name="name">view_module_filter.inherit</field>
+			<field name="model">ir.module.module</field>
+			<field name="inherit_id" ref="base.view_module_filter"/>
+			<field name="arch" type="xml">
+				<filter name="app" position="attributes">
+					<attribute name="domain">[('category_id.name','=','gooderp')]</attribute>
+				</filter>
+<!--				<searchpanel position="replace"/>-->
+			</field>
+		</record>
 
         <!-- 用权限组来隐藏系统自带的根菜单 -->
 		<record model="ir.ui.menu" id="base.menu_administration">

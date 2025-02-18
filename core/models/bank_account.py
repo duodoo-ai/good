@@ -9,6 +9,7 @@ class BankAccount(models.Model):
     _description = '账户'
 
     name = fields.Char('名称', required=True)
+    bank_name = fields.Char('开户行')
     num = fields.Char('账号')
     balance = fields.Float('余额', readonly=True,
                            digits='Amount')

@@ -40,7 +40,7 @@ class VendorGoods(models.Model):
     min_qty = fields.Float('起订量',
                            digits='Quantity',
                            help='采购商品时，大于或等于起订量时，商品的价格才取该行的供货价')
-    date = fields.Date('生效日期')
+    date = fields.Date('生效日期',default=lambda self: fields.Date.context_today(self))
     note = fields.Text('备注')
 
     company_id = fields.Many2one(

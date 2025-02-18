@@ -10,6 +10,7 @@
 					<field name='name'  optional="show"/>
 					<field name='category_id'  optional="show"/>
 					<field name='goods_class_id' optional="show"/>
+					<field name='get_way' optional="show"/>
 					<field name='uom_id'  optional="show"/>
 					<field name='uos_id' groups='goods.auxiliary_unit_groups'  optional="show"/>
 					<field name='conversion' string='转化率' groups='goods.auxiliary_unit_groups'  optional="show"/>
@@ -17,7 +18,6 @@
 					<field name='price'  optional="show"/>
 					<field name='using_batch' optional="show"/>
 					<field name='force_batch_one' optional="show"/>
-					<field name='get_way' optional="show"/>
 					<field name='active' optional="hide"/>
 				</list>
 			</field>
@@ -69,20 +69,18 @@
 							</page>
 							<page name="buy_info" string='采购' groups='goods.view_cost_groups'>
 								<group>
-									<group>
-									    <field name="get_way"/>
 										<field name="not_buyable"/>
 										<field name='cost'/>
 										<field name='gpm' widget='percentage'/>
 										<field name='uos_id' groups='goods.auxiliary_unit_groups' required='1'/>
 										<field name='conversion' required="uos_id != False" groups='goods.auxiliary_unit_groups' />
 										<field name='supplier_id' context="{'form_view_ref': 'core.supplier_address_form'}" groups='goods.view_cost_groups'/>
-							        </group>
 								</group>
 							</page>
 							<page name="wh_info" string='库存'>
 								<group>
 									<group>
+										<field name="get_way"/>
 									    <field name='no_stock' groups='goods.no_stock_groups'/>
 										<field name='size'/>
 										<field name='using_batch' groups='goods.batch_groups'/>
