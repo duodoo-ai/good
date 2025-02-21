@@ -3,7 +3,7 @@
     <data>
     	<!-- 根菜单 -->
         <menuitem id="menu_money_root" name="资金" groups='group_cashier'  web_icon="money,static/description/icon.png" sequence='600'/>
-        <menuitem id="menu_money_manage" name="资金" parent="menu_money_root" sequence="1"/>
+        <menuitem id="menu_money_manage" name="单据" parent="menu_money_root" sequence="1"/>
         
         <menuitem id="menu_money_setting" name="设置" parent="menu_money_root" sequence="3"/>
         <menuitem id='bank_account_menu' name='账户' action='core.bank_account_action'
@@ -62,34 +62,35 @@
                     </div>
                     <group>
                         <group>
-                            <field name="date"/>
+                            <field name="date" readonly="state!='draft'"/>
 				            <field name="partner_id"
-				            	options="{'no_open': True, 'no_create': True}"/>
+                                   readonly="state!='draft'"
+				            	   options="{'no_open': True, 'no_create': True}"/>
 				            <field name="bank_name"
-				            	invisible="context.get('default_get', 0)"
-				            	required="context.get('default_pay', 0)"/>
+				            	    invisible="context.get('default_get', 0)"
+                                    readonly="state!='draft'"
+				            	    required="context.get('default_pay', 0)"/>
 				            <field name="bank_num"
-				            	invisible="context.get('default_get', 0)"
-				            	required="context.get('default_pay', 0)"/>
-                            <field name="currency_id"
-                            	 />
+				            	    invisible="context.get('default_get', 0)"
+                                    readonly="state!='draft'"
+				            	    required="context.get('default_pay', 0)"/>
+                            <field name="currency_id"/>
                         </group>
                        <group>
-                            <field name="line_ids" nolabel="1" colspan='2'>
+                            <field name="line_ids" nolabel="1" colspan='2' readonly="state!='draft'">
                                 <list string="Money Order Lines" editable="bottom">
                                     <field name="bank_id" optional="show"/>
                                     <field name="amount" sum="合计" optional="show"/>
-                                    <field name="currency_id"
-                                         optional="show"/>
+                                    <field name="currency_id" optional="show"/>
                                     <field name="mode_id" groups='core.settle_mode_groups' optional="show"/>
                                     <field name="number" groups='core.settle_mode_groups' optional="show"/>
                                     <field name="note" optional="show"/>
-                            </list>
+                                </list>
                             </field>
                         </group>
                     </group>
                     <button name="write_off_reset" invisible="state!='draft'" string="核销行金额清零" type="object" class="oe_right"/>
-                    <field name="source_ids" groups='money.reconcile_groups'>
+                    <field name="source_ids" groups='money.reconcile_groups' readonly="state!='draft'">
 						<list string="Source Order Lines" create="false" editable="bottom">
                     		<field name="name" readonly='1' force_save="1" optional="show"/>
                     		<field name="category_id" readonly='1' force_save="1" optional="show"/>

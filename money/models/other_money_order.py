@@ -51,11 +51,9 @@ class OtherMoneyOrder(models.Model):
         help='其他收支单状态标识，新建时状态为草稿;确认后状态为已确认')
     partner_id = fields.Many2one('partner', string='往来单位',
                                  ondelete='restrict',
-                                 readonly="state!='draft'",
                                  help='单据对应的业务伙伴，单据确认时会影响他的应收应付余额')
     date = fields.Date(string='单据日期',
                        default=lambda self: fields.Date.context_today(self),
-                       readonly="state!='draft'",
                        copy=False,
                        help='单据创建日期')
     name = fields.Char(string='单据编号', copy=False, readonly=True, default='/',
@@ -66,16 +64,13 @@ class OtherMoneyOrder(models.Model):
                                 help='本次其他收支的总金额')
     bank_id = fields.Many2one('bank.account', string='结算账户',
                               required=True, ondelete='restrict',
-                              readonly="state!='draft'",
                               help='本次其他收支的结算账户')
     line_ids = fields.One2many('other.money.order.line', 'other_money_id',
                                string='收支单行',
                                copy=True,
-                               readonly="state!='draft'",
                                help='其他收支单明细行')
     type = fields.Selection(TYPE_SELECTION, string='类型',
                             default=lambda self: self._context.get('type'),
-                            readonly="state!='draft'",
                             help='类型：其他收入 或者 其他支出')
     note = fields.Text('备注',
                        help='可以为该单据添加一些需要的标识信息')

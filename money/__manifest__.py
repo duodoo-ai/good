@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
-    'name': "GoodERP 出纳模块",
+    'name': "GoodERP 资金模块",
     'author': "上海开阖软件有限公司",
     'website': "http://www.gooderp.org",
     'category': 'gooderp',

@@ -40,8 +40,8 @@
                     </div>
                     <group>
                         <group>
-							<field name='type' invisible='1'/>
-							<field name="partner_id"
+							<field name='type' invisible='1' readonly="state!='draft'"/>
+							<field name="partner_id" readonly="state!='draft'"
 								options="{'no_open': True, 'no_create': True}"/>
                             <field name="receiver"
                                    invisible="type!='other_pay'"
@@ -50,11 +50,11 @@
                             <field name="bank_num" invisible="type!='other_pay'"/>
                         </group>
                         <group>
-                            <field name="date"/>
+                            <field name="date" readonly="state!='draft'"/>
                             <field name="voucher_id"/>
                         </group>
                     </group>
-                    <field name="line_ids" context="{'order_type': type}">
+                    <field name="line_ids" context="{'order_type': type}" readonly="state!='draft'">
                     	<list string="其他收支单明细" editable="bottom">
                     		<field name="service" groups="core.service_groups" optional="show"/>
 							<field name="category_id" required="1" domain="[('type', '=', parent.type)]" optional="show"/>
@@ -68,7 +68,7 @@
                     </field>
                     <group>
                     	<group>
-		                	<field name="bank_id"/>
+		                	<field name="bank_id" readonly="state!='draft'"/>
 		                </group>
 		                <group>	
 		                	<field name="total_amount"/>

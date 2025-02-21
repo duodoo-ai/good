@@ -96,11 +96,9 @@ class MoneyOrder(models.Model):
         help='收/付款单状态标识，新建时状态为草稿;确认后状态为已完成')
     partner_id = fields.Many2one('partner', string='往来单位', required=True,
                                  ondelete='restrict',
-                                 readonly="state!='draft'",
                                  help='该单据对应的业务伙伴，单据确认时会影响他的应收应付余额')
     date = fields.Date(string='单据日期',
                        default=lambda self: fields.Date.context_today(self),
-                       readonly="state!='draft'",
                        help='单据创建日期')
     name = fields.Char(string='单据编号', copy=False, readonly=True,
                        help='单据编号，创建时会根据类型自动生成')
@@ -124,11 +122,9 @@ class MoneyOrder(models.Model):
         help='收/付款单确认生成凭证时，手续费或折扣对应的科目')
     line_ids = fields.One2many('money.order.line', 'money_id',
                                string='收/付款单行',
-                               readonly="state!='draft'",
                                help='收/付款单明细行')
     source_ids = fields.One2many('source.order.line', 'money_id',
                                  string='待核销行',
-                                 readonly="state!='draft'",
                                  help='收/付款单待核销行')
     type = fields.Selection(TYPE_SELECTION, string='类型',
                             default=lambda self: self.env.context.get('type'),
@@ -152,10 +148,8 @@ class MoneyOrder(models.Model):
     origin_name = fields.Char('原始单据编号',
                               help='原始单据编号')
     bank_name = fields.Char('开户行',
-                            readonly="state!='draft'",
                             help='开户行取自业务伙伴，可修改')
     bank_num = fields.Char('银行账号',
-                           readonly="state!='draft'",
                            help='银行账号取自业务伙伴，可修改')
     approve_uid = fields.Many2one('res.users', '确认人',
                                   copy=False, ondelete='restrict')

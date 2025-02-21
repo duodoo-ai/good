@@ -62,17 +62,13 @@ class WhMove(models.Model):
     warehouse_id = fields.Many2one('warehouse', '调出仓库',
                                    ondelete='restrict',
                                    required=True,
-                                   readonly=True,
                                    domain="['|',('user_ids','=',False),('user_ids','in',uid)]",
-                                   states={'draft': [('readonly', False)]},
                                    default=_get_default_warehouse,
                                    help='移库单的来源仓库')
     warehouse_dest_id = fields.Many2one('warehouse', '调入仓库',
                                         ondelete='restrict',
                                         required=True,
-                                        readonly=False,
                                         domain="['|',('user_ids','=',False),('user_ids','in',uid)]",
-                                        states={'done': [('readonly', True)]},
                                         default=_get_default_warehouse_dest,
                                         help='移库单的目的仓库')
     approve_uid = fields.Many2one('res.users', '确认人',

@@ -7,8 +7,8 @@
         <menuitem id='warehouse_order' name='单据' parent='warehouse_root' sequence='1' />
         <menuitem id='wh_internal_men' action='wh_internal_action' name='移库单' parent='warehouse_order' sequence='5' groups='warehouse.multi_warehouse_groups' />
         <menuitem id='wh_inventory_men' action='wh_inventory_action' name='盘点单' parent='warehouse_order' sequence='6' />
-        <menuitem id='wh_in_men' action='wh_in_action' name='其他入库单' parent='warehouse_order' sequence='7' />
-        <menuitem id='wh_out_men' action='wh_out_action' name='其他出库单' parent='warehouse_order' sequence='8' />
+        <menuitem id='wh_in_men' action='wh_in_action' name='其他入库单' parent='warehouse_order' sequence='70' />
+        <menuitem id='wh_out_men' action='wh_out_action' name='其他出库单' parent='warehouse_order' sequence='80' />
         <menuitem id='wh_assembly_men' action='wh_assembly_action' parent='warehouse_order' groups='warehouse.assembly_groups' sequence='9' />
         <menuitem id='wh_disassembly_men' action='wh_disassembly_action' parent='warehouse_order' groups='warehouse.assembly_groups' sequence='10' />
         <menuitem id='outsoruce_men' action='outsource_action' parent='warehouse_order' groups='warehouse.assembly_groups' sequence='11' />

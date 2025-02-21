@@ -12,7 +12,7 @@
 ##############################################################################
 
 {
-    "name": "GoodERP 库存管理模块",
+    "name": "GoodERP 库存模块",
     "version": '18.1',
     "author": 'ZhengXiang',
     "website": "http://www.osbzr.com",
