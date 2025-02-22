@@ -82,7 +82,7 @@ def unlink(self):
                 'path': self.env.user.name,
                 'func': 'delete',
                 'line': 1})
-    unlink_original(self)
+    return unlink_original(self)
 
 
 models.BaseModel.unlink = unlink
