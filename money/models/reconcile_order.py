@@ -30,37 +30,30 @@ class ReconcileOrder(models.Model):
         help='核销单状态标识，新建时状态为草稿;确认后状态为已确认')
     partner_id = fields.Many2one('partner', string='往来单位', required=True,
                                  ondelete='restrict',
-                                 readonly="state!='draft'",
                                  help='该单据对应的业务伙伴，与业务类型一起带出待核销的明细行')
     to_partner_id = fields.Many2one('partner', string='转入往来单位',
                                     ondelete='restrict',
-                                    readonly="state!='draft'",
                                     help='应收转应收、应付转应付时对应的转入业务伙伴，'
                                     '订单确认时会影响该业务伙伴的应收/应付')
     advance_payment_ids = fields.One2many(
         'advance.payment', 'pay_reconcile_id',
         string='预收/付款单行',
-        readonly="state!='draft'",
         help='业务伙伴有预收/付款单，自动带出，用来与应收/应付款单核销')
     receivable_source_ids = fields.One2many(
         'source.order.line', 'receivable_reconcile_id',
         string='应收结算单行',
-        readonly="state!='draft'",
         help='业务伙伴有应收结算单，自动带出，待与预收款单核销')
     payable_source_ids = fields.One2many(
         'source.order.line', 'payable_reconcile_id',
         string='应付结算单行',
-        readonly="state!='draft'",
         help='业务伙伴有应付结算单，自动带出，待与预付款单核销')
     business_type = fields.Selection(TYPE_SELECTION, string='业务类型',
-                                     readonly="state!='draft'",
                                      help='类型：预收冲应收,预付冲应付,应收冲应付,应收转应收,应付转应付'
                                      )
     name = fields.Char(string='单据编号', copy=False, readonly=True,
                        help='单据编号，创建时会自动生成')
     date = fields.Date(string='单据日期',
                        default=lambda self: fields.Date.context_today(self),
-                       readonly="state!='draft'",
                        help='单据创建日期')
     note = fields.Text(string='备注',
                        help='可以为该单据添加一些需要的标识信息')
