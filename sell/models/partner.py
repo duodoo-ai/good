@@ -23,7 +23,7 @@ class Partner(models.Model):
         if (date_end - date_start).days > 365:
             date_start = date_end - timedelta(days=365)
 
-        sell_order_track_wizard_obj = self.env['sell.order.track.wizard'].create({'date_start': date_start,
+        sell_order_track_wizard_obj = self.env['sell.order.track.wizard'].sudo().create({'date_start': date_start,
                                                                                   'date_end': date_end,
                                                                                   'partner_id': self.id})
 

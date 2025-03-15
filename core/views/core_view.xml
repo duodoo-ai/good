@@ -76,7 +76,7 @@
 					<field name="type"/>
 					<field name="parent_id"/>
 					<field name="note" groups="base.group_no_one"/>
-					<field name='active'  invisible='1'/>
+					<field name='active'  column_invisible='1'/>
 				</list>
 			</field>
 		</record>
@@ -178,7 +178,7 @@
 			<field name="arch" type="xml">
 				<list editable="top" string="结算方式">
 					<field name="name"/>
-					<field name='active'  invisible='1'/>
+					<field name='active'  column_invisible='1'/>
 				</list>
 			</field>
 		</record>
@@ -231,6 +231,7 @@
 								<group string="开票信息">
 									<field name="tax_rate"/>
 									<field name="bank_name"/>
+									<field name="bic"/>
 									<field name="bank_num"/>
 									<field name="main_address"/>
 									<field name="tax_num"/>
@@ -347,6 +348,7 @@
 								<group string="开票信息">
 									<field name="tax_rate"/>
 									<field name="bank_name"/>
+									<field name="bic"/>
 									<field name="bank_num"/>
 									<field name="main_address"/>
 									<field name="tax_num"/>
@@ -435,6 +437,7 @@
 				<list editable="top" string="账户">
 					<field name="name"/>
 					<field name="bank_name"/>
+					<field name="bic"/>
 					<field name="num"/>
 					<field name="balance" sum='sum'/>
 				</list>
@@ -468,7 +471,7 @@
 					<field name="get_categ_id"/>
 					<field name="pay_categ_id"/>
 					<field name="price"/>
-                    <field name='active' invisible='1'/>					
+                    <field name='active' column_invisible='1'/>
 				</list>
 			</field>
 		</record>

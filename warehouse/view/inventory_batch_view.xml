@@ -78,10 +78,10 @@
                                     	context="{'lot': True}"
                                     	options="{'no_open': True, 'no_create': True}"
                                     	groups='goods.batch_groups'
-                                    	invisible='1'  optional="show"/> -->
+                                    	column_invisible='1'/> -->
                                     <field name='difference_uos_qty' readonly='1' sum='1' groups='goods.auxiliary_unit_groups' optional="show"/>
                                     <field name='difference_qty' readonly='1' sum='1'  optional="show"/>
-                                    <field name='lot_type' invisible='1'  optional="show"/>
+                                    <field name='lot_type' column_invisible='1'/>
                                 </list>
                             </field>
                         </group>

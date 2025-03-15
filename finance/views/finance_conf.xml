@@ -82,7 +82,7 @@
                     <field name="auxiliary_financing" optional="show"/>
                     <field name="currency_id" optional="show"/>
                     <field name="exchange" optional="show"/>
-                    <field name='active'  invisible='1' optional="show"/>
+                    <field name='active'  column_invisible='1'/>
                 </list>
             </field>
         </record>
@@ -243,7 +243,7 @@
                     <field name="code" />
                     <field name="name" />
                     <field name="type" />
-                    <field name='active' invisible='1' />
+                    <field name='active' column_invisible='1' />
                 </list>
             </field>
         </record>

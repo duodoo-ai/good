@@ -5,9 +5,9 @@
         <record id='report_money_order_get' model='ir.actions.report'>
             <field name='name'>收款单</field>
             <field name='model'>money.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>money.order.get</field>
-            <!-- <field name='template_file'>money/template/money.order.get.docx</field> -->
+            <field name='template_file'>money/template/money.order.get.docx</field>
         </record>
         <record id="money_order_form_print_inherit_get" model="ir.ui.view">
             <field name="name">money.order.form</field>
@@ -26,9 +26,9 @@
         <record id='report_money_order_pay' model='ir.actions.report'>
             <field name='name'>付款单</field>
             <field name='model'>money.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>money.order.pay</field>
-            <!-- <field name='template_file'>money/template/money.order.pay.docx</field> -->
+            <field name='template_file'>money/template/money.order.pay.docx</field>
         </record>
         <record id="money_order_form_print_inherit_pay" model="ir.ui.view">
             <field name="name">money.order.form</field>
@@ -47,9 +47,9 @@
         <record id='reconcile_order_adv_pay_to_get' model='ir.actions.report'>
             <field name='name'>核销单:预收冲应收</field>
             <field name='model'>reconcile.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>reconcile.order.1</field>
-            <!-- <field name='template_file'>money/template/reconcile.order.advance.pay.docx</field> -->
+            <field name='template_file'>money/template/reconcile.order.advance.pay.docx</field>
         </record>
         <record id="transfer_order_form_print_inherit_adv_pay" model="ir.ui.view">
             <field name="name">reconcile.order.form</field>
@@ -68,9 +68,9 @@
         <record id='reconcile_order_adv_get_to_pay' model='ir.actions.report'>
             <field name='name'>核销单:预付冲应付</field>
             <field name='model'>reconcile.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>reconcile.order.2</field>
-            <!-- <field name='template_file'>money/template/reconcile.order.advance.get.docx</field> -->
+            <field name='template_file'>money/template/reconcile.order.advance.get.docx</field>
         </record>
         <record id="transfer_order_form_print_inherit_adv_get" model="ir.ui.view">
             <field name="name">reconcile.order.form</field>
@@ -89,9 +89,9 @@
         <record id='reconcile_order_get_to_pay' model='ir.actions.report'>
             <field name='name'>核销单:应收冲应付</field>
             <field name='model'>reconcile.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>reconcile.order.3</field>
-            <!-- <field name='template_file'>money/template/reconcile.order.getTopay.docx</field> -->
+            <field name='template_file'>money/template/reconcile.order.getTopay.docx</field>
         </record>
         <record id="transfer_order_form_print_inherit_get_to_pay" model="ir.ui.view">
             <field name="name">reconcile.order.form</field>
@@ -110,9 +110,9 @@
         <record id='reconcile_order_get_to_get' model='ir.actions.report'>
             <field name='name'>核销单:应收转应收</field>
             <field name='model'>reconcile.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>reconcile.order.4</field>
-            <!-- <field name='template_file'>money/template/reconcile.order.getToget.docx</field> -->
+            <field name='template_file'>money/template/reconcile.order.getToget.docx</field>
         </record>
         <record id="transfer_order_form_print_inherit_get_to_get" model="ir.ui.view">
             <field name="name">reconcile.order.form</field>
@@ -131,9 +131,9 @@
         <record id='reconcile_order_pay_to_pay' model='ir.actions.report'>
             <field name='name'>核销单:应付转应付</field>
             <field name='model'>reconcile.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>reconcile.order.5</field>
-            <!-- <field name='template_file'>money/template/reconcile.order.payTopay.docx</field> -->
+            <field name='template_file'>money/template/reconcile.order.payTopay.docx</field>
         </record>
         <record id="transfer_order_form_print_inherit_pay_to_pay" model="ir.ui.view">
             <field name="name">reconcile.order.form</field>
@@ -152,9 +152,9 @@
         <record id='other_money_order_print' model='ir.actions.report'>
             <field name='name'>其他收支单</field>
             <field name='model'>other.money.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>other.money.order</field>
-            <!-- <field name='template_file'>money/template/other.money.order.docx</field> -->
+            <field name='template_file'>money/template/other.money.order.docx</field>
         </record>
         <record id="other_money_order_form_print_inherit" model="ir.ui.view">
             <field name="name">other.money.order.form</field>
@@ -171,9 +171,9 @@
         <record id='money_transfer_order_print' model='ir.actions.report'>
             <field name='name'>资金转账单</field>
             <field name='model'>money.transfer.order</field>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>money.transfer.order</field>
-            <!-- <field name='template_file'>money/template/money.transfer.order.docx</field> -->
+            <field name='template_file'>money/template/money.transfer.order.docx</field>
         </record>
         <record id="money_transfer_order_form_print_inherit" model="ir.ui.view">
             <field name="name">money.transfer.order.form</field>
@@ -190,10 +190,10 @@
             <field name='name'>对账单</field>
             <field name='model'>partner</field>
             <field name='binding_model_id' ref='core.model_partner'/>
-            <!-- <field name='report_type'>docx</field> -->
+            <field name='report_type'>docx</field>
             <field name='report_name'>customer.overdue.report</field>
-            <!-- <field name='output_type'>pdf</field> -->
-            <!-- <field name='template_file'>money/template/customer.overdue.report.docx</field> -->
+            <field name='output_type'>pdf</field>
+            <field name='template_file'>money/template/customer.overdue.report.docx</field>
         </record>
     </data>
 </odoo>

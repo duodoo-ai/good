@@ -36,11 +36,11 @@
                         </div>
                         <group>
                             <group>
-                                <field name="date"/>
+                                <field name="date" readonly="state!='draft'"/>
                                 <field name="voucher_id"/>
                             </group>
                         </group>
-                        <field name="line_ids">
+                        <field name="line_ids" readonly="state!='draft'">
                             <list string="Money Transfer Order Lines" editable="bottom">
                                 <field name="out_bank_id" optional="show"/>
                                 <field name="in_bank_id" optional="show"/>

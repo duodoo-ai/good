@@ -7,7 +7,7 @@
 		<field name="arch" type="xml">
 			<button name="action_view_money_invoice" position="after">
 				<button type="object"
-						string="采购记录(最近1年)"
+						string="销售记录(最近1年)"
 						name="action_view_sell_history"
 						class="oe_stat_button"
 						icon="fa-list-alt">

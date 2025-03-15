@@ -24,12 +24,10 @@ class MoneyTransferOrder(models.Model):
                        help=u'单据编号，创建时会自动生成')
     date = fields.Date(string=u'单据日期',
                        default=lambda self: fields.Date.context_today(self),
-                       readonly="state!='draft'",
                        help=u'单据创建日期')
     note = fields.Text(string=u'备注', help=u'可以为该单据添加一些需要的标识信息')
     line_ids = fields.One2many('money.transfer.order.line', 'transfer_id',
                                string=u'资金转账单行',
-                               readonly="state!='draft'",
                                help=u'资金转账单明细行')
     company_id = fields.Many2one(
         'res.company',

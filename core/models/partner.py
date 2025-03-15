@@ -48,6 +48,7 @@ class Partner(models.Model):
     tax_rate = fields.Float('税率(%)',
                             help='业务伙伴税率')
     bank_name = fields.Char('开户行')
+    bic = fields.Char('行号')
     bank_num = fields.Char('银行账号')
 
     credit_limit = fields.Float(

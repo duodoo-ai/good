@@ -9,10 +9,10 @@ class Partner(models.Model):
     _inherit = 'partner'
 
     def action_view_buy_history(self):
-        '''
+        """
         This function returns an action that display buy history of given sells order ids.
         Date range [365 days ago, now]
-        '''
+        """
         self.ensure_one()
         date_end = fields.Date.context_today(self)
         date_start = self.env.user.company_id.start_date

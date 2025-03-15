@@ -168,11 +168,11 @@
                                       <field name='expiration_date' groups='warehouse.group_expiration_date'  optional="show"/>
                                       <field name="scrap" optional="show"/>
                                     <field name='note' string='备注'  optional="show"/>
-                                    <field name='using_batch' invisible='1'  optional="show"/>
-                                    <field name='force_batch_one' invisible='1'  optional="show"/>
-                                    <field name='using_attribute' invisible='1'  optional="show"/>
-                                    <field name='type' invisible='1' optional="show"/>
-                                    <field name='state' invisible='1' optional="show"/>
+                                    <field name='using_batch' column_invisible='1'/>
+                                    <field name='force_batch_one' column_invisible='1'/>
+                                    <field name='using_attribute' column_invisible='1'/>
+                                    <field name='type' column_invisible='1'/>
+                                    <field name='state' column_invisible='1'/>
                                 </list>
                             </field>
                         </group>
@@ -338,11 +338,11 @@
                                     <field name='expiration_date' groups='warehouse.group_expiration_date'  optional="hide"/>
                                     <field name="scrap" optional="show"/>
                                     <field name='note' string='备注' optional="show"/>
-                                    <field name='using_batch' invisible='1' optional="show"/>
-                                    <field name='force_batch_one' invisible='1' optional="show"/>
-                                    <field name='using_attribute' invisible='1' optional="show"/>
-                                    <field name='type' invisible='1' optional="show"/>
-                                    <field name='state' invisible='1' optional="show"/>
+                                    <field name='using_batch' column_invisible='1'/>
+                                    <field name='force_batch_one' column_invisible='1'/>
+                                    <field name='using_attribute' column_invisible='1'/>
+                                    <field name='type' column_invisible='1'/>
+                                    <field name='state' column_invisible='1'/>
                                 </list>
                             </field>
                         </group>
@@ -498,13 +498,13 @@
                                            readonly='1'
                                            groups='warehouse.group_expiration_date'  optional="show"/>
                                     <field name='note' string='备注'  optional="show"/>
-                                    <field name='using_attribute' invisible='1'  optional="show"/>
-                                    <field name='using_batch' invisible='1'  optional="show"/>
-                                    <field name='force_batch_one' invisible='1'  optional="show"/>
-                                    <field name='lot_qty' invisible='1'  optional="show"/>
-                                    <field name='lot_uos_qty' invisible='1'  optional="show"/>
-                                    <field name='type' invisible='1' optional="show"/>
-                                    <field name='state' invisible='1' optional="show"/>
+                                    <field name='using_attribute' column_invisible='1'/>
+                                    <field name='using_batch' column_invisible='1'/>
+                                    <field name='force_batch_one' column_invisible='1'/>
+                                    <field name='lot_qty' column_invisible='1'/>
+                                    <field name='lot_uos_qty' column_invisible='1'/>
+                                    <field name='type' column_invisible='1'/>
+                                    <field name='state' column_invisible='1'/>
                                     <field name="all_lack" optional="hide"/>
                                     <field name="wh_lack" optional="hide"/>
                                 </list>

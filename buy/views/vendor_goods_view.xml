@@ -10,6 +10,12 @@
                 <xpath expr='//div' position='before'>
                     <div class="oe_button_box" name="button_box">
                         <button type="object"
+                                name="action_view_money_invoice"
+                                class="oe_stat_button"
+                                icon="fa-jpy">
+                            <field name="payable" widget="statinfo" help="应付余额"/>
+                        </button>
+                        <button type="object"
                                 string="采购记录(最近1年)"
                                 name="action_view_buy_history"
                                 class="oe_stat_button"

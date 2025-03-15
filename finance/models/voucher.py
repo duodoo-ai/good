@@ -49,11 +49,10 @@ class Voucher(models.Model):
         'document.word', '凭证字', ondelete='restrict', required=True,
         default=lambda self: self.env.ref('finance.document_word_1'))
     date = fields.Date('凭证日期', required=True, default=_default_voucher_date,
-                       states=READONLY_STATES,
                        tracking=True, help='本张凭证创建的时间', copy=False)
     name = fields.Char('凭证号', tracking=True, copy=False)
     att_count = fields.Integer(
-        '附单据', default=1, help='原始凭证的张数', states=READONLY_STATES)
+        '附单据', default=1, help='原始凭证的张数')
     period_id = fields.Many2one(
         'finance.period',
         '会计期间',
@@ -65,8 +64,7 @@ class Voucher(models.Model):
         'voucher.line',
         'voucher_id',
         '凭证明细',
-        copy=True,
-        states=READONLY_STATES,)
+        copy=True,)
     amount_text = fields.Float('总计', compute='_compute_amount', store=True,
                                tracking=True, digits='Amount', help='凭证金额')
     state = fields.Selection([('draft', '草稿'),

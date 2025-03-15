@@ -65,7 +65,7 @@
             'wizard/sell_receipt_wizard_view.xml',
             'wizard/sell_top_ten_wizard_view.xml',
             'security/ir.model.access.csv',
-            #'report/report_data.xml',
+            'report/report_data.xml',
             #'data/home_page_data.xml'
     ],
     'demo': [

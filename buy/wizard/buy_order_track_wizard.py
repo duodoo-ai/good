@@ -37,7 +37,7 @@ class BuyOrderTrackWizard(models.TransientModel):
         default=lambda self: self.env.company)
 
     def _get_domain(self):
-        '''返回wizard界面上条件'''
+        """返回wizard界面上条件"""
         domain = [
             ('order_id.date', '>=', self.date_start),
             ('order_id.date', '<=', self.date_end)
@@ -54,7 +54,7 @@ class BuyOrderTrackWizard(models.TransientModel):
         return domain
 
     def _get_wh_in_date(self, line):
-        '''对于一个buy order line，返回一个入库日期'''
+        """对于一个buy order line，返回一个入库日期"""
         wh_in_date = None
         move_line = self.env['wh.move.line']
         wh_move_line = move_line.search([
@@ -68,7 +68,7 @@ class BuyOrderTrackWizard(models.TransientModel):
         return wh_in_date
 
     def _prepare_track_line(self, line, qty, amount, qty_not_in):
-        '''返回跟踪表明细行（非小计行）'''
+        """返回跟踪表明细行（非小计行）"""
         return {
             'goods_code': line.goods_id.code,
             'goods_id': line.goods_id.id,
@@ -102,7 +102,7 @@ class BuyOrderTrackWizard(models.TransientModel):
             amount = is_buy * line.subtotal
             qty_not_in = is_buy * (line.quantity - line.quantity_in)
             # 创建跟踪表明细行（非小计行）
-            track = self.env['buy.order.track'].create(
+            track = self.env['buy.order.track'].sudo().create(
                 self._prepare_track_line(line, qty, amount, qty_not_in))
             res.append(track.id)
 

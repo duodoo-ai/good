@@ -102,7 +102,7 @@ class SellOrderTrackWizard(models.TransientModel):
             qty_not_out = is_sell * (line.quantity - line.quantity_out)
 
             # 创建跟踪表明细行（非小计行）
-            track = self.env['sell.order.track'].create(
+            track = self.env['sell.order.track'].sudo().create(
                 self._prepare_track_line(line, qty, amount, qty_not_out))
             res.append(track.id)
 

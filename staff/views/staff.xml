@@ -178,7 +178,7 @@
                     <field name="work_phone" optional="show"/>
                     <field name="work_email" optional="show"/>
                     <field name="parent_id" optional="show"/>
-                    <field name='active'  invisible='1' optional="show"/>
+                    <field name='active'  column_invisible='1'/>
                 </list>
             </field>
         </record>
