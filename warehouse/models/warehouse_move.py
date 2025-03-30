@@ -1,4 +1,3 @@
-
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
@@ -53,7 +52,6 @@ class WhMove(models.Model):
     ref = fields.Char('外部单号')
     state = fields.Selection(MOVE_STATE, '状态', copy=False, default='draft',
                              index=True,
-                             tracking=True,
                              help='移库单状态标识，新建时状态为草稿;确认后状态为已确认')
     partner_id = fields.Many2one('partner', '业务伙伴', ondelete='restrict',
                                  help='该单据对应的业务伙伴')
@@ -102,8 +100,6 @@ class WhMove(models.Model):
         'res.users',
         '经办人',
         ondelete='restrict',
-        tracking=True,
-        states={'done': [('readonly', True)]},
         default=lambda self: self.env.user,
         help='单据经办人'
     )
@@ -120,7 +116,6 @@ class WhMove(models.Model):
         'core.category',
         string='收发类别',
         ondelete='restrict',
-        states={'done': [('readonly', True)]},
         domain=[('type', '=', 'finance'), ('note', '!=', '由系统创建')],
         context={'type': 'finance'},
         help='生成凭证时从此字段上取商品科目的对方科目',

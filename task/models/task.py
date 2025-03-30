@@ -66,8 +66,7 @@ class Project(models.Model):
         inverse_name='project_id',
     )
 
-    plan_hours = fields.Float('计划工时',
-                              track_visibility='onchange')
+    plan_hours = fields.Float('计划工时')
     hours = fields.Float('实际工时',
                          compute=_compute_hours,
                          store=True)
@@ -205,7 +204,6 @@ class Task(models.Model):
     user_id = fields.Many2one(
         string='指派给',
         comodel_name='res.users',
-        track_visibility='onchange',
     )
 
     project_id = fields.Many2one(
@@ -230,20 +228,17 @@ class Task(models.Model):
         string='下一步计划',
         required=False,
         help='针对此任务下一步的计划',
-        track_visibility='onchange',
     )
 
     next_datetime = fields.Datetime(
         string='下一步计划时间',
         help='下一步计划预计开始的时间',
-        track_visibility='onchange',
     )
 
     status = fields.Many2one(
         'task.status',
         string='状态',
         default=_default_status,
-        track_visibility='onchange',
         ondelete='restrict',
         domain="['|', ('project_type_id', '=', project_type_id), ('state','!=','doing')]",
     )
@@ -338,8 +333,7 @@ class Timesheet(models.Model):
         help=False,
         comodel_name='task',
         domain=[],
-        context={},
-        limit=None
+        context={}
     )
     company_id = fields.Many2one(
         'res.company',
@@ -431,22 +425,24 @@ class Timeline(models.Model):
     color = fields.Integer('Color Index',
                            default=0)
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
         '''创建工作记录时，更新对应task的status等字段'''
-        res = super(Timeline, self).create(vals)
-        set_status = vals.get('set_status')
-        task_id = vals.get('task_id')
-        next_action = vals.get('next_action')
-        next_datetime = vals.get('next_datetime')
-        user_id = vals.get('user_id')
-        Task = self.env['task'].search([('id', '=', task_id)])
-        if set_status:
-            Task.write({'status': set_status})
-        if next_action:
-            Task.write({'next_action': next_action})
-        if next_datetime:
-            Task.write({'next_datetime': next_datetime})
-        if user_id:
-            Task.write({'user_id': user_id})
+        res = super(Timeline, self).create(vals_list)
+        for vals in vals_list:
+            set_status = vals.get('set_status')
+            task_id = vals.get('task_id')
+            next_action = vals.get('next_action')
+            next_datetime = vals.get('next_datetime')
+            user_id = vals.get('user_id')
+            if task_id:
+                Task = self.env['task'].search([('id', '=', task_id)])
+                if set_status:
+                    Task.write({'status': set_status})
+                if next_action:
+                    Task.write({'next_action': next_action})
+                if next_datetime:
+                    Task.write({'next_datetime': next_datetime})
+                if user_id:
+                    Task.write({'user_id': user_id})
         return res

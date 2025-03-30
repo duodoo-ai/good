@@ -462,14 +462,17 @@
                                     options="{'no_open': True, 'no_create': True}"/>
                                 <field name='date' required='1' readonly="state!='draft'" />
                                 <field name='user_id'
-                                       options="{'no_open': True, 'no_create': True}"/>
+                                       options="{'no_open': True, 'no_create': True}"
+                                       readonly="state == 'done'"/>
                                 <field name="auxiliary_id"/>
                             </group>
                             <group>
                                 <field name='type' required='1' readonly="state!='draft'" />
                                 <field name='finance_category_id'
                                        options="{'no_open': True, 'no_create': True}"
-                                       invisible="type!='others'" required="type=='others'"/>
+                                       invisible="type!='others'" 
+                                       required="type=='others'"
+                                       readonly="state == 'done'"/>
                                 <field name='warehouse_id' readonly="state != 'draft'" domain="[('type', '=', 'stock')]"/>
                                 <field name='warehouse_dest_id' readonly="1" force_save="1" placeholder="报废=>目标仓库选择“其他出库”."/>
                                 <field name='voucher_id'/>
@@ -582,7 +585,8 @@
                                     options="{'no_open': True, 'no_create': True}"/>
                                 <field name='date' required='1' readonly="state!='draft'" />
                                 <field name='user_id'
-                                       options="{'no_open': True, 'no_create': True}"/>
+                                       options="{'no_open': True, 'no_create': True}"
+                                       readonly="state == 'done'"/>
                                 <field name="auxiliary_id"/>
                                 <field name='is_init' readonly="state!='draft'"/>
                             </group>
@@ -590,7 +594,9 @@
                                 <field name='type' required='1' readonly="state!='draft'" />
                                 <field name='finance_category_id'
                                        options="{'no_open': True, 'no_create': True}"
-                                       invisible="type!='others'" required="type=='others'"/>
+                                       invisible="type!='others'" 
+                                       required="type=='others'"
+                                       readonly="state == 'done'"/>
                                 <field name='warehouse_dest_id' readonly="state != 'draft'" domain="[('type', '=', 'stock')]"/>
                                 <field name='voucher_id'/>
                                 <field name='warehouse_id' readonly='1' force_save="1"/>

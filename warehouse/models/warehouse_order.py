@@ -71,11 +71,11 @@ class WhOut(models.Model):
     def get_move_origin(self, vals):
         return self._name + '.' + vals.get('type')
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        return super(WhOut, self).create(vals)
+    def create(self, vals_list):
+        return super(WhOut, self).create(vals_list)
 
     @api.onchange('type')
     def onchange_type(self):
@@ -262,11 +262,11 @@ class WhIn(models.Model):
     def get_move_origin(self, vals):
         return self._name + '.' + vals.get('type')
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        return super(WhIn, self).create(vals)
+    def create(self, vals_list):
+        return super(WhIn, self).create(vals_list)
 
     @api.onchange('type')
     def onchange_type(self):
@@ -406,8 +406,8 @@ class WhInternal(models.Model):
     def _get_amount_total(self):
         self.amount_total = sum(line.cost for line in self.line_out_ids)
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        return super(WhInternal, self).create(vals)
+    def create(self, vals_list):
+        return super(WhInternal, self).create(vals_list)

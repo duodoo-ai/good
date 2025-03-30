@@ -1,4 +1,3 @@
-
 from odoo import fields, models, api
 
 from odoo.exceptions import UserError
@@ -154,24 +153,22 @@ class SellOrder(models.Model):
     discount_rate = fields.Float('优惠率(%)',
                                  help='整单优惠率')
     discount_amount = fields.Float('抹零',
-                                   track_visibility='always',
                                    digits='Amount',
                                    help='整单优惠金额，可由优惠率自动计算出来，也可手动输入')
     amount = fields.Float(string='成交金额', store=True, readonly=True,
-                          compute='_compute_amount', track_visibility='always',
+                          compute='_compute_amount',
                           digits='Amount',
                           help='总金额减去优惠金额')
     tax_amount = fields.Float(string='税额', store=True, readonly=True,
-                          compute='_compute_amount', track_visibility='always',
+                          compute='_compute_amount',
                           digits='Amount',
                           help='税额')
     untax_amount = fields.Float(string='不含税金额', store=True, readonly=True,
-                          compute='_compute_amount', track_visibility='always',
+                          compute='_compute_amount',
                           digits='Amount',
                           help='不含税金额')
     total_qty = fields.Float(string='数量合计', store=True, readonly=True, copy=False,
                           compute='_compute_qty',
-                          track_visibility='always',
                           digits='Quantity',
                           help='数量总计')
     pre_receipt = fields.Float('预收款',

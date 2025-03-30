@@ -18,20 +18,21 @@ class OtherMoneyOrder(models.Model):
         ('other_get', '其他收入'),
     ]
 
-    @api.model
-    def create(self, values):
+    @api.model_create_multi
+    def create(self, vals_list):
         # 创建单据时，更新订单类型的不同，生成不同的单据编号
-        if self.env.context.get('type') == 'other_get':
-            values.update(
-                {'name': self.env['ir.sequence'].next_by_code(
-                    'other.get.order')})
-        if self.env.context.get('type') == 'other_pay' \
-                or values.get('name', '/') == '/':
-            values.update(
-                {'name': self.env['ir.sequence'].next_by_code(
-                    'other.pay.order')})
+        for values in vals_list:
+            if self.env.context.get('type') == 'other_get':
+                values.update(
+                    {'name': self.env['ir.sequence'].next_by_code(
+                        'other.get.order')})
+            if self.env.context.get('type') == 'other_pay' \
+                    or values.get('name', '/') == '/':
+                values.update(
+                    {'name': self.env['ir.sequence'].next_by_code(
+                        'other.pay.order')})
 
-        return super(OtherMoneyOrder, self).create(values)
+        return super(OtherMoneyOrder, self).create(vals_list)
 
     @api.depends('line_ids.amount', 'line_ids.tax_amount')
     def _compute_total_amount(self):

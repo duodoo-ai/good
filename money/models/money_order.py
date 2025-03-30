@@ -18,26 +18,27 @@ class MoneyOrder(models.Model):
         ('get', '收款'),
     ]
 
-    @api.model
-    def create(self, values):
+    @api.model_create_multi
+    def create(self, vals_list):
         # 创建单据时，根据订单类型的不同，生成不同的单据编号
-        if self.env.context.get('type') == 'pay':
-            values.update(
-                {'name': self.env['ir.sequence'].next_by_code('pay.order')})
-        else:
-            values.update(
-                {'name': self.env['ir.sequence'].next_by_code('get.order')})
+        for values in vals_list:
+            if self.env.context.get('type') == 'pay':
+                values.update(
+                    {'name': self.env['ir.sequence'].next_by_code('pay.order')})
+            else:
+                values.update(
+                    {'name': self.env['ir.sequence'].next_by_code('get.order')})
 
-        # 创建时查找该业务伙伴是否存在 未审核 状态下的收付款单
-        orders = self.env['money.order'].search([
-            ('partner_id', '=', values.get('partner_id')),
-            ('state', '=', 'draft'),
-            ('source_ids', '!=', False),
-            ('id', '!=', self.id)])
-        if values.get('source_ids') and orders:
-            raise UserError('该业务伙伴存在未确认的收/付款单，请先确认')
+            # 创建时查找该业务伙伴是否存在 未审核 状态下的收付款单
+            orders = self.env['money.order'].search([
+                ('partner_id', '=', values.get('partner_id')),
+                ('state', '=', 'draft'),
+                ('source_ids', '!=', False),
+                ('id', '!=', self.id)])
+            if values.get('source_ids') and orders:
+                raise UserError('该业务伙伴存在未确认的收/付款单，请先确认')
 
-        return super(MoneyOrder, self).create(values)
+        return super(MoneyOrder, self).create(vals_list)
 
     def write(self, values):
         # 修改时查找该业务伙伴是否存在 未审核 状态下的收付款单
@@ -112,13 +113,13 @@ class MoneyOrder(models.Model):
         tracking=True,
         help='业务伙伴的类别科目上对应的外币币别')
     discount_amount = fields.Float(string='我方承担费用',
-                                   readonly="state!='draft'",
+                                   readonly=False,
                                    digits='Amount',
                                    help='收/付款时发生的银行手续费或给业务伙伴的现金折扣。')
     discount_account_id = fields.Many2one(
         'finance.account', '费用科目',
         domain="[('account_type','=','normal')]",
-        readonly="state!='draft'",
+        readonly=False,
         help='收/付款单确认生成凭证时，手续费或折扣对应的科目')
     line_ids = fields.One2many('money.order.line', 'money_id',
                                string='收/付款单行',

@@ -164,22 +164,24 @@ class SellDelivery(models.Model):
         return self._name + (self.env.context.get('is_return') and '.return'
                              or '.sell')
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
         '''创建销售发货单时生成有序编号'''
         if not self.env.context.get('is_return'):
             name = self._name
         else:
             name = 'sell.return'
-        if vals.get('name', '/') == '/':
-            vals['name'] = self.env['ir.sequence'].next_by_code(name) or '/'
+            
+        for vals in vals_list:
+            if vals.get('name', '/') == '/':
+                vals['name'] = self.env['ir.sequence'].next_by_code(name) or '/'
 
-        vals.update({
-            'origin': self.get_move_origin(vals),
-            'finance_category_id': self.env.ref('finance.categ_sell_goods').id,
-        })
+            vals.update({
+                'origin': self.get_move_origin(vals),
+                'finance_category_id': self.env.ref('finance.categ_sell_goods').id,
+            })
 
-        return super(SellDelivery, self).create(vals)
+        return super(SellDelivery, self).create(vals_list)
 
     def unlink(self):
         for delivery in self:

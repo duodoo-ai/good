@@ -14,3 +14,11 @@ access_sell_order_track,access_sell_order_track,model_sell_order_track,,1,1,1,1
 access_sell_order_track_wizard,access_sell_order_track_wizard,model_sell_order_track_wizard,,1,1,1,1
 access_sell_adjust,access_sell_adjust,model_sell_adjust,,1,1,1,1
 access_sell_adjust_line,access_sell_adjust_line,model_sell_adjust_line,,1,1,1,1
+access_approve_multi_sell_order,access_approve_multi_sell_order,model_approve_multi_sell_order,,1,0,0,0
+access_sell_order_detail_wizard,access_sell_order_detail_wizard,model_sell_order_detail_wizard,,1,0,0,0
+access_sell_summary_goods_wizard,access_sell_summary_goods_wizard,model_sell_summary_goods_wizard,,1,0,0,0
+access_sell_summary_partner_wizard,access_sell_summary_partner_wizard,model_sell_summary_partner_wizard,,1,0,0,0
+access_sell_summary_staff_wizard,access_sell_summary_staff_wizard,model_sell_summary_staff_wizard,,1,0,0,0
+access_sell_receipt_wizard,access_sell_receipt_wizard,model_sell_receipt_wizard,,1,0,0,0
+access_sell_top_ten_wizard,access_sell_top_ten_wizard,model_sell_top_ten_wizard,,1,0,0,0
+access_sell_receipt,access_sell_receipt,model_sell_receipt,,1,0,0,0

@@ -15,7 +15,7 @@
 					<field name="details" widget="html" optional="show"/>
 					<field name="amount" sum="合计" optional="show"/>
 					<field name='currency_id'
-						 groups='finance.group_multi_currency' optional="show"/>
+						 groups='base.group_multi_currency' optional="show"/>
 					<field name="state" optional="show"/>
 					<field name="goods_state" optional="show"/>
 					<field name="paid_amount" optional="hide"/>
@@ -63,25 +63,28 @@
 								<field name="partner_id" required="1"
 								domain="[('s_category_id', '!=', False)]"
 						        options="{'no_open': True, 'no_create': True}"
-								context="{'form_view_ref': 'core.supplier_address_form'}"/>
-								<field name='contact'/>
-								<field name='address_id'/>
+								context="{'form_view_ref': 'core.supplier_address_form'}"
+								readonly="state != 'draft'"/>
+								<field name='contact' readonly="state != 'draft'"/>
+								<field name='address_id' readonly="state != 'draft'"/>
 								<field name='user_id'
-                                       options="{'no_open': True, 'no_create': True}"/>
-								<field name="date" required="1"/>
-								<field name="warehouse_dest_id"/>
-								<field name="invoice_by_receipt"/>
+                                       options="{'no_open': True, 'no_create': True}"
+                                       readonly="state != 'draft'"/>
+								<field name="date" required="1" readonly="state != 'draft'"/>
+								<field name="warehouse_dest_id" readonly="state != 'draft'"/>
+								<field name="invoice_by_receipt" readonly="state != 'draft'"/>
 							</group>
 							<group>
-							    <field name="ref"/>
-								<field name="planned_date" required="1"/>
-								<field name="type" widget="radio"/>
+							    <field name="ref" readonly="state != 'draft'"/>
+								<field name="planned_date" required="1" readonly="state != 'draft'"/>
+								<field name="type" widget="radio" readonly="state != 'draft'"/>
 								<field name="goods_state" readonly="1"/>
 								<field name='currency_id'
-									   groups='finance.group_multi_currency'/>
-								<field name="pay_method"/>
-								<field name="express_type"/>
-								<field name="term_id"/>
+									   groups='base.group_multi_currency'
+									   readonly="state != 'draft'"/>
+								<field name="pay_method" readonly="state != 'draft'"/>
+								<field name="express_type" readonly="state != 'draft'"/>
+								<field name="term_id" readonly="state != 'draft'"/>
 							</group>
 						</group>
 						<notebook>

@@ -180,15 +180,16 @@ class MoneyInvoice(models.Model):
             if inv.category_id.type == 'expense':
                 inv.partner_id.payable -= inv.amount
 
-    @api.model
-    def create(self, values):
+    @api.model_create_multi
+    def create(self, vals_list):
         """
         创建结算单时，如果公司上的‘根据发票确认应收应付’字段没有勾上，则直接审核结算单，否则不审核。
         """
-        new_id = super(MoneyInvoice, self).create(values)
-        if not self.env.user.company_id.draft_invoice:
-            new_id.money_invoice_done()
-        return new_id
+        new_ids = super(MoneyInvoice, self).create(vals_list)
+        for new_id in new_ids:
+            if not self.env.user.company_id.draft_invoice:
+                new_id.money_invoice_done()
+        return new_ids
 
     def write(self, values):
         """

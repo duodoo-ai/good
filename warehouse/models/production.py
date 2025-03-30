@@ -1,4 +1,3 @@
-
 from .utils import inherits, inherits_after, \
     create_name, safe_division, create_origin
 
@@ -32,23 +31,16 @@ class WhAssembly(models.Model):
         'wh.bom', '物料清单', domain=[('type', '=', 'assembly')],
         context={'type': 'assembly'}, ondelete='restrict',
         readonly=True,
-        states={'draft': [('readonly', False)], 'feeding': [
-            ('readonly', False)]},
         help='组装单对应的物料清单')
     fee = fields.Float(
         '组装费用', digits='Amount',
         readonly=True,
-        states={'draft': [('readonly', False)], 'feeding': [
-            ('readonly', False)]},
         help='组装单对应的组装费用，组装费用+组装行入库成本作为子件的出库成本')
     goods_id = fields.Many2one('goods', string='组合件商品',
-                               readonly=True,
-                               states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]})
+                               readonly=True)
     lot = fields.Char('批号')
     goods_qty = fields.Float('组合件数量', default=1, digits='Quantity',
                              readonly=True,
-                             states={'draft': [('readonly', False)], 'feeding': [
-                                 ('readonly', False)]},
                              help=u"(选择使用物料清单后)当更改这个数量的时候后自动的改变相应的子件的数量")
     voucher_id = fields.Many2one(
         'voucher', copy=False, ondelete='restrict', string='入库凭证号')
@@ -417,15 +409,17 @@ class WhAssembly(models.Model):
 
         return order.move_id.unlink()
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        vals.update({'finance_category_id': self.env.ref(
-            'finance.categ_ass_disass').id})
-        self = super(WhAssembly, self).create(vals)
-        self.update_parent_cost()
-        return self
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.update({'finance_category_id': self.env.ref(
+                'finance.categ_ass_disass').id})
+        new_ids = super(WhAssembly, self).create(vals_list)
+        for assembly in new_ids:
+            assembly.update_parent_cost()
+        return new_ids
 
     def write(self, vals):
         if 'line_in_ids' in vals:
@@ -566,18 +560,12 @@ class OutSource(models.Model):
     bom_id = fields.Many2one('wh.bom', '物料清单', domain=[('type', '=', 'outsource')],
                              context={'type': 'outsource'}, ondelete='restrict',
                              readonly=True,
-                             states={'draft': [('readonly', False)], 'feeding': [
-                                 ('readonly', False)]},
-                             tracking=True,
                              help='委外加工单对应的物料清单')
     goods_id = fields.Many2one('goods', string='组合件商品',
-                               readonly=True,
-                               states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]})
+                               readonly=True)
     lot = fields.Char('批号')
     goods_qty = fields.Float('组合件数量', default=1, digits='Quantity',
                              readonly=True,
-                             states={'draft': [('readonly', False)], 'feeding': [
-                                 ('readonly', False)]},
                              help=u"(选择使用物料清单后)当更改这个数量的时候后自动的改变相应的子件的数量")
     voucher_id = fields.Many2one(
         'voucher', copy=False, ondelete='restrict', string='入库凭证号')
@@ -586,23 +574,18 @@ class OutSource(models.Model):
 
     outsource_partner_id = fields.Many2one('partner', string='委外供应商',
                                            readonly=True,
-                                           states={'draft': [('readonly', False)], 'feeding': [
-                                               ('readonly', False)]},
                                            required=True)
     address_id = fields.Many2one('partner.address', '地址', 
                                  domain="[('partner_id', '=', outsource_partner_id)]",
                                  help='联系地址')
     wh_assembly_id = fields.Many2one('wh.assembly', string='关联的组装单',
-                                     readonly=True,
-                                     states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]})
+                                     readonly=True)
     outsource_fee = fields.Float(string='委外费用（含税）',
                                  digits='Amount',
-                                 readonly=True,
-                                 states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]})
+                                 readonly=True)
     tax_amount = fields.Float(string='税额',
                                  digits='Amount',
-                                 readonly=True,
-                                 states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]})
+                                 readonly=True)
     invoice_id = fields.Many2one('money.invoice',
                                  copy=False,
                                  ondelete='set null',
@@ -815,15 +798,17 @@ class OutSource(models.Model):
 
         return order.move_id.unlink()
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        vals.update({'finance_category_id': self.env.ref(
-            'finance.categ_outsource').id})
-        self = super(OutSource, self).create(vals)
-        self.update_parent_cost()
-        return self
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.update({'finance_category_id': self.env.ref(
+                'finance.categ_outsource').id})
+        new_ids = super(OutSource, self).create(vals_list)
+        for outsource in new_ids:
+            outsource.update_parent_cost()
+        return new_ids
 
     def write(self, vals):
         if 'line_in_ids' in vals:
@@ -1108,7 +1093,6 @@ class WhDisassembly(models.Model):
                               ('cancel', '已作废')],
                              '状态', copy=False, default='draft',
                              index=True,
-                             tracking=True,
                              help='拆卸单状态标识，新建时状态为草稿；发料后状态为已发料，可以多次投料；成品入库后状态为完成。')
     move_id = fields.Many2one(
         'wh.move', '移库单', required=True, index=True, ondelete='cascade',
@@ -1117,24 +1101,17 @@ class WhDisassembly(models.Model):
         'wh.bom', '物料清单', domain=[('type', '=', 'disassembly')],
         context={'type': 'disassembly'}, ondelete='restrict',
         readonly=True,
-        states={'draft': [('readonly', False)], 'feeding': [
-            ('readonly', False)]},
         help='拆卸单对应的物料清单')
     fee = fields.Float(
         '拆卸费用', digits='Amount',
         readonly=True,
-        states={'draft': [('readonly', False)], 'feeding': [
-            ('readonly', False)]},
         help='拆卸单对应的拆卸费用, 拆卸费用+拆卸行出库成本作为子件的入库成本')
     goods_id = fields.Many2one('goods', string='组合件商品',
-                               readonly=True,
-                               states={'draft': [('readonly', False)], 'feeding': [('readonly', False)]},)
+                               readonly=True)
     lot_id = fields.Many2one('wh.move.line', '批号',
                              help='用于拆卸的组合件批号')
     goods_qty = fields.Float('组合件数量', default=1, digits='Quantity',
                              readonly=True,
-                             states={'draft': [('readonly', False)], 'feeding': [
-                                 ('readonly', False)]},
                              help=u"(选择使用物料清单后)当更改这个数量的时候后自动的改变相应的子件的数量")
     voucher_id = fields.Many2one(
         'voucher', copy=False, ondelete='restrict', string='入库凭证号')
@@ -1433,15 +1410,17 @@ class WhDisassembly(models.Model):
 
         return order.move_id.unlink()
 
-    @api.model
+    @api.model_create_multi
     @create_name
     @create_origin
-    def create(self, vals):
-        vals.update({'finance_category_id': self.env.ref(
-            'finance.categ_ass_disass').id})
-        self = super(WhDisassembly, self).create(vals)
-        self.update_child_cost()
-        return self
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.update({'finance_category_id': self.env.ref(
+                'finance.categ_ass_disass').id})
+        new_ids = super(WhDisassembly, self).create(vals_list)
+        for disassembly in new_ids:
+            disassembly.update_child_cost()
+        return new_ids
 
     def write(self, vals):
         if 'line_ids' in vals:
@@ -1707,9 +1686,9 @@ class WhBom(models.Model):
                 (r[1], self.browse(r[0]).version_control_id.name or '')))
         return result
 
-    @api.model
-    def create(self, vals):
-        ret = super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        ret = super().create(vals_list)
         for r in ret:
             for l in r.line_parent_ids:
                 if r.type == 'assembly' and l.goods_id.get_way != 'self':

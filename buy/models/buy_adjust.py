@@ -27,22 +27,21 @@ class BuyAdjust(models.Model):
 
     name = fields.Char('单据编号', copy=False,
                        help='变更单编号，保存时可自动生成')
-    order_id = fields.Many2one('buy.order', '原始单据', states=READONLY_STATES,
+    order_id = fields.Many2one('buy.order', '原始单据',
                                copy=False, ondelete='restrict',
                                help='要调整的原始采购订单，只能调整已确认且没有全部入库的采购订单')
-    date = fields.Date('单据日期', states=READONLY_STATES,
+    date = fields.Date('单据日期',
                        default=lambda self: fields.Date.context_today(self),
                        index=True, copy=False,
                        help='变更单创建日期，默认是当前日期')
     line_ids = fields.One2many('buy.adjust.line', 'order_id', '变更单行',
-                               states=READONLY_STATES, copy=True,
+                               copy=True,
                                help='变更单明细行，不允许为空')
     approve_uid = fields.Many2one('res.users', '确认人',
                                   copy=False, ondelete='restrict',
                                   help='确认变更单的人')
     state = fields.Selection(BUY_ORDER_STATES, '确认状态',
                              index=True, copy=False,
-                             tracking=True,
                              default='draft',
                              help='变更单确认状态')
     note = fields.Text('备注',
@@ -51,7 +50,6 @@ class BuyAdjust(models.Model):
         'res.users',
         '经办人',
         ondelete='restrict',
-        states=READONLY_STATES,
         default=lambda self: self.env.user,
         help='单据经办人',
     )

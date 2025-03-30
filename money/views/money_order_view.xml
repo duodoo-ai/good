@@ -106,10 +106,11 @@
 	                <field name="note"  placeholder="备注信息……"/>
 	                <group>
                     	<group>
-		                	<field name="discount_amount" groups="money.reconcile_groups"/>
+		                	<field name="discount_amount" groups="money.reconcile_groups" readonly="state!='draft'"/>
                             <field name="discount_account_id" required="discount_amount!=0"
                                    options="{'no_open': True, 'no_create': True}"
-                                   groups="money.reconcile_groups"/>
+                                   groups="money.reconcile_groups"
+                                   readonly="state!='draft'"/>
 		                </group>
 		                <group>	
 		                	<field name="advance_payment" groups="money.reconcile_groups"/>

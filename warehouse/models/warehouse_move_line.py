@@ -1,4 +1,3 @@
-
 from logging import Logger
 import logging
 from .utils import safe_division
@@ -244,22 +243,23 @@ class WhMoveLine(models.Model):
         help='生成凭证时从此字段上取商品科目的对方科目',
     )
 
-    @api.model
-    def create(self, vals):
-        new_id = super(WhMoveLine, self).create(vals)
-        # 只针对入库单行
-        if new_id.type != 'out' and not new_id.location_id and new_id.warehouse_dest_id:
-            # 有库存的产品
-            qty_now = self.move_id.check_goods_qty(
-                new_id.goods_id, new_id.attribute_id, new_id.warehouse_dest_id)[0]
-            if qty_now:
-                # 建议将产品上架到现有库位上
-                new_id.location_id = new_id.env['location'].search([('goods_id', '=', new_id.goods_id.id),
-                                                                    ('attribute_id', '=',
-                                                                     new_id.attribute_id and new_id.attribute_id.id or False),
-                                                                    ('warehouse_id', '=', new_id.warehouse_dest_id.id)],
-                                                                   limit=1)
-        return new_id
+    @api.model_create_multi
+    def create(self, vals_list):
+        new_ids = super(WhMoveLine, self).create(vals_list)
+        for new_id in new_ids:
+            # 只针对入库单行
+            if new_id.type != 'out' and not new_id.location_id and new_id.warehouse_dest_id:
+                # 有库存的产品
+                qty_now = self.move_id.check_goods_qty(
+                    new_id.goods_id, new_id.attribute_id, new_id.warehouse_dest_id)[0]
+                if qty_now:
+                    # 建议将产品上架到现有库位上
+                    new_id.location_id = new_id.env['location'].search([('goods_id', '=', new_id.goods_id.id),
+                                                                        ('attribute_id', '=',
+                                                                        new_id.attribute_id and new_id.attribute_id.id or False),
+                                                                        ('warehouse_id', '=', new_id.warehouse_dest_id.id)],
+                                                                    limit=1)
+        return new_ids
 
     @api.depends('cost_unit', 'price', 'goods_qty', 'discount_amount', 'share_cost')
     def _compute_cost(self):

@@ -63,24 +63,25 @@ class ReconcileOrder(models.Model):
         change_default=True,
         default=lambda self: self.env.company)
 
-    @api.model
-    def create(self, values):
+    @api.model_create_multi
+    def create(self, vals_list):
         # 创建时查找该业务伙伴是否存在 未审核 状态下的核销单
-        if values.get('partner_id'):
-            orders = self.env['reconcile.order'].search([
-                ('partner_id', '=', values.get('partner_id')),
-                ('state', '=', 'draft'),
-                ('id', '!=', self.id),
-                ('business_type', '=', values.get('business_type'))])
-            if orders:
-                raise UserError(
-                    '业务伙伴(%s)、业务类型(%s)存在未审核的核销单，请先审核' % (
-                                orders.partner_id.name,
-                                dict(self.fields_get(
-                                    allfields=['business_type']
-                                    )['business_type']['selection']
-                                )[orders.business_type]))
-        return super(ReconcileOrder, self).create(values)
+        for values in vals_list:
+            if values.get('partner_id'):
+                orders = self.env['reconcile.order'].search([
+                    ('partner_id', '=', values.get('partner_id')),
+                    ('state', '=', 'draft'),
+                    ('id', '!=', self.id),
+                    ('business_type', '=', values.get('business_type'))])
+                if orders:
+                    raise UserError(
+                        '业务伙伴(%s)、业务类型(%s)存在未审核的核销单，请先审核' % (
+                                    orders.partner_id.name,
+                                    dict(self.fields_get(
+                                        allfields=['business_type']
+                                        )['business_type']['selection']
+                                    )[orders.business_type]))
+        return super(ReconcileOrder, self).create(vals_list)
 
     def write(self, values):
         # 写入时查找该业务伙伴是否存在 未审核 状态下的核销单

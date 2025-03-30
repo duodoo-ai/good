@@ -73,9 +73,9 @@ class BuyReceipt(models.Model):
                            default=lambda self: fields.Date.context_today(
                                self),
                            help='付款截止日期')
-    discount_rate = fields.Float('优惠率(%)', states=READONLY_STATES,
+    discount_rate = fields.Float('优惠率(%)',
                                  help='整单优惠率')
-    discount_amount = fields.Float('优惠金额', states=READONLY_STATES,
+    discount_amount = fields.Float('优惠金额',
                                    digits='Amount',
                                    help='整单优惠金额，可由优惠率自动计算得出，也可手动输入')
     invoice_by_receipt = fields.Boolean(string="按收货结算", default=True,
@@ -84,7 +84,7 @@ class BuyReceipt(models.Model):
                           store=True, readonly=True,
                           digits='Amount',
                           help='总金额减去优惠金额')
-    payment = fields.Float('本次付款', states=READONLY_STATES,
+    payment = fields.Float('本次付款',
                            digits='Amount',
                            help='本次付款金额')
     bank_account_id = fields.Many2one('bank.account', '结算账户',
@@ -140,21 +140,23 @@ class BuyReceipt(models.Model):
         return self._name + (self.env.context.get('is_return') and
                              '.return' or '.buy')
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
         '''创建采购入库单时生成有序编号'''
         if not self.env.context.get('is_return'):
             name = self._name
         else:
             name = 'buy.return'
-        if vals.get('name', '/') == '/':
-            vals['name'] = self.env['ir.sequence'].next_by_code(name) or '/'
+            
+        for vals in vals_list:
+            if vals.get('name', '/') == '/':
+                vals['name'] = self.env['ir.sequence'].next_by_code(name) or '/'
 
-        vals.update({
-            'origin': self.get_move_origin(vals),
-            'finance_category_id': self.env.ref('finance.categ_buy_goods').id,
-        })
-        return super(BuyReceipt, self).create(vals)
+            vals.update({
+                'origin': self.get_move_origin(vals),
+                'finance_category_id': self.env.ref('finance.categ_buy_goods').id,
+            })
+        return super(BuyReceipt, self).create(vals_list)
 
     def unlink(self):
         for receipt in self:

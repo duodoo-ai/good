@@ -368,13 +368,14 @@ class Staff(models.Model):
     social_security_account = fields.Char(string='社保账号', )
     provident_fund_account = fields.Char(string='公积金账号', )
 
-    @api.model
-    def create(self, vals):
-        if vals.get('user_id'):
-            user = self.env['res.users'].browse(vals['user_id'])
-            vals.update(self._sync_user(user))
-            vals['name'] = vals.get('name', user.name)
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('user_id'):
+                user = self.env['res.users'].browse(vals['user_id'])
+                vals.update(self._sync_user(user))
+                vals['name'] = vals.get('name', user.name)
+        return super().create(vals_list)
 
     def write(self, vals):
         if vals.get('user_id'):

@@ -116,11 +116,15 @@
                             <group>
                                 <field name='date' required='1' readonly="state=='done'"/>
                                 <field name='warehouse_id' string="材料扣料仓"/>
-                                <field name='bom_id' options="{'no_create': 1}"/>
-                                <field name='goods_id' options="{'no_create': 1}" invisible="1"/>
+                                <field name='bom_id' options="{'no_create': 1}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
+                                <field name='goods_id' options="{'no_create': 1}" invisible="1"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='lot' string="入库批号"
-                                       groups='goods.batch_groups'/>
-                                <field name='goods_qty' options="{'no_create': 1}"/>
+                                       groups='goods.batch_groups'
+                                       readonly="state != 'draft' and state != 'feeding'"/>
+                                <field name='goods_qty' options="{'no_create': 1}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='user_id'
                                        options="{'no_open': True, 'no_create': True}"/>
                             </group>
@@ -264,7 +268,9 @@
                     <sheet>
                         <group>
                             <group>
-                                <field name='outsource_partner_id' domain="[('s_category_id', '!=', False)]" context="{'form_view_ref': 'core.supplier_address_form'}"/>
+                                <field name='outsource_partner_id' domain="[('s_category_id', '!=', False)]" 
+                                       context="{'form_view_ref': 'core.supplier_address_form'}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='address_id' readonly="state=='done'"/>
                                 <field name='date' required='1' readonly="state=='done'"/>
                                 <field name='warehouse_id'/>
@@ -277,9 +283,12 @@
                                        options="{'no_open': True, 'no_create': True}"/>
                             </group>
                             <group>
-                                <field name='outsource_fee'/>
-                                <field name='tax_amount'/>
-                                <field name='wh_assembly_id' options="{'no_create': True}"/>
+                                <field name='outsource_fee'
+                                       readonly="state != 'draft' and state != 'feeding'"/>
+                                <field name='tax_amount'
+                                       readonly="state != 'draft' and state != 'feeding'"/>
+                                <field name='wh_assembly_id' options="{'no_create': True}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='warehouse_dest_id'/>
                                 <field name='invoice_id' readonly='1' options="{'no_create': True}"/>
                                 <field name='voucher_id' readonly='1'/>
@@ -435,13 +444,16 @@
                             <group>
                                 <field name='date' required='1' readonly="state=='done'" />
                                 <field name='warehouse_id' />
-                                <field name='bom_id' options="{'no_create': 1}" />
-                                <field name='goods_id' invisible="1"/>
+                                <field name='bom_id' options="{'no_create': 1}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
+                                <field name='goods_id' options="{'no_create': 1}" invisible="1"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='lot_id' string="发料批号"
                                        groups='goods.batch_groups'
                                        domain="[('goods_id', '=', goods_id), ('state', '=', 'done'),
                                        ('lot', '!=', False), ('qty_remaining', '>', 0), ('warehouse_dest_id', '=', warehouse_id)]"/>
-                                <field name='goods_qty' options="{'no_create': 1}"/>
+                                <field name='goods_qty' options="{'no_create': 1}"
+                                       readonly="state != 'draft' and state != 'feeding'"/>
                                 <field name='user_id'
                                        options="{'no_open': True, 'no_create': True}"/>
                             </group>

@@ -154,7 +154,7 @@ class FinanceAccount(models.Model):
         comodel_name='finance.account',
         ondelete='restrict',
         domain="[('account_type','=','view')]")
-    parent_path = fields.Char(index=True, unaccent=False)
+    parent_path = fields.Char(index=True)
     child_ids = fields.One2many(
         string='下级科目',
         comodel_name='finance.account',

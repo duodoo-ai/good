@@ -101,25 +101,21 @@ class BuyOrder(models.Model):
             order.invoice_count = len(order.invoice_ids.ids)
 
     partner_id = fields.Many2one('partner', '供应商',
-                                 states=READONLY_STATES,
                                  ondelete='restrict',
                                  help='供应商')
-    contact = fields.Char('联系人', states=READONLY_STATES)
+    contact = fields.Char('联系人')
 
     address_id = fields.Many2one('partner.address', '地址', 
-                                 states=READONLY_STATES,
                                  domain="[('partner_id', '=', partner_id)]",
                                  help='联系地址')
 
     date = fields.Date('单据日期',
-                       states=READONLY_STATES,
                        default=lambda self: fields.Date.context_today(self),
                        index=True,
                        copy=False,
                        help="默认是订单创建日期")
     planned_date = fields.Date(
         '要求交货日期',
-        states=READONLY_STATES,
         default=lambda self: fields.Date.context_today(
             self),
         index=True,
@@ -133,7 +129,6 @@ class BuyOrder(models.Model):
                              ('return', '退货')],
                             '类型',
                             default='buy',
-                            states=READONLY_STATES,
                             help='采购订单的类型，分为采购或退货')
     ref = fields.Char('供应商订单号')
     warehouse_dest_id = fields.Many2one('warehouse',
@@ -141,7 +136,6 @@ class BuyOrder(models.Model):
                                         required=True,
                                         default=_default_warehouse_dest,
                                         ondelete='restrict',
-                                        states=READONLY_STATES,
                                         help='将商品调入到该仓库')
     invoice_by_receipt = fields.Boolean(string="按收货结算",
                                         default=True,
@@ -149,7 +143,6 @@ class BuyOrder(models.Model):
     line_ids = fields.One2many('buy.order.line',
                                'order_id',
                                '采购订单行',
-                               states=READONLY_STATES,
                                copy=True,
                                help='采购订单的明细行，不能为空')
     pay_method = fields.Many2one('pay.method',
@@ -158,37 +151,29 @@ class BuyOrder(models.Model):
     note = fields.Text('备注',
                        help='单据备注')
     discount_rate = fields.Float('优惠率(%)',
-                                 states=READONLY_STATES,
                                  digits='Amount',
                                  help='整单优惠率')
     discount_amount = fields.Float('抹零',
-                                   states=READONLY_STATES,
-                                   track_visibility='always',
                                    digits='Amount',
                                    help='整单优惠金额，可由优惠率自动计算出来，也可手动输入')
     amount = fields.Float('成交金额',
                           store=True,
                           compute='_compute_amount',
-                          track_visibility='always',
                           digits='Amount',
                           help='总金额减去优惠金额')
     untax_amount = fields.Float('不含税合计',
                           store=True,
                           compute='_compute_amount',
-                          track_visibility='always',
                           digits='Amount')
     tax_amount = fields.Float('税金合计',
                           store=True,
                           compute='_compute_amount',
-                          track_visibility='always',
                           digits='Amount')
     total_qty = fields.Float(string='数量合计', store=True, readonly=True,
                           compute='_compute_qty',
-                          track_visibility='always',
                           digits='Quantity',
                           help='数量总计')
     prepayment = fields.Float('预付款',
-                              states=READONLY_STATES,
                               digits='Amount',
                               help='输入预付款确认采购订单，会产生一张付款单')
     bank_account_id = fields.Many2one('bank.account',
@@ -206,7 +191,6 @@ class BuyOrder(models.Model):
                              help="采购订单的确认状态",
                              index=True,
                              copy=False,
-                             tracking=True,
                              default='draft')
     goods_state = fields.Char('收货状态',
                               compute=_get_buy_goods_state,
@@ -246,7 +230,6 @@ class BuyOrder(models.Model):
         'res.users',
         '经办人',
         ondelete='restrict',
-        states=READONLY_STATES,
         default=lambda self: self.env.user,
         help='单据经办人',
     )

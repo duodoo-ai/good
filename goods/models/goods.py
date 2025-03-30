@@ -190,13 +190,13 @@ class AttributeValue(models.Model):
     category_id = fields.Many2one('core.category', '属性',
                                   ondelete='cascade',
                                   domain=[('type', '=', 'attribute')],
-                                  required='1')
+                                  required=True)
     value_id = fields.Many2one('attribute.value.value', '值',
                                ondelete='restrict',
                                domain="[('category_id','=',category_id)]",
                                default=lambda self: self.env.context.get(
                                    'default_category_id'),
-                               required='1')
+                               required=True)
     company_id = fields.Many2one(
         'res.company',
         string='公司',
@@ -211,7 +211,7 @@ class AttributeValueValue(models.Model):
     category_id = fields.Many2one('core.category', '属性',
                                   ondelete='cascade',
                                   domain=[('type', '=', 'attribute')],
-                                  required='1')
+                                  required=True)
     name = fields.Char('值', required=True)
     company_id = fields.Many2one(
         'res.company',

@@ -65,42 +65,42 @@
                             <kanban class="o_kanban_mobile">
                                 <field name="gone"/>
                                 <templates>
-                                    <t t-name="kanban-box">
-                                        <div t-attf-class="oe_kanban_content">
-                                    <a t-if="! read_only_mode" type="delete" style="position: absolute; right: 0; padding: 4px; diplay: inline-block">X</a>
-                                    
-                                        <div name="tags">
-                                <field name="department"/>
-                                <field name="job"/>
-                                <span t-if="record.gone.raw_value" class="badge badge-pill badge-warning">已离职</span>
-                                <p/>
-                                <a type="open">
-                                <field name="contact" required="1"/>
-                                </a>
-                                <p/>
-                                <field name="mobile" required="1"/>
-                                <p/>
-                                <field name="phone"/>
-                                <p/>
-                                <field name="qq"/>
-                                <p/>
-                                <field name="email"/>
-                                <p/>
-                                <field name="province_id" required="1"/>
-                                <field name="city_id" required="1"/>
-                                <field name="county_id"/>
-                                <field name="town"/>
-                                <field name="detail_address" required='1'/>
-                                <p/>
-                                <field name="address_func"/>
-                                <p/>
-                                <field name="note"/>
-                                <p/>
-                                <field name="supervisor_id"/>
+                                    <t t-name="card">
+                                        <div class="oe_kanban_card">
+                                            <div t-attf-class="oe_kanban_content">
+                                                <a t-if="! read_only_mode" type="delete" style="position: absolute; right: 0; padding: 4px; diplay: inline-block">X</a>
+                                                <div name="tags">
+                                                    <field name="department"/>
+                                                    <field name="job"/>
+                                                    <span t-if="record.gone.raw_value" class="badge badge-pill badge-warning">已离职</span>
+                                                    <p/>
+                                                    <a type="open">
+                                                    <field name="contact" required="1"/>
+                                                    </a>
+                                                    <p/>
+                                                    <field name="mobile" required="1"/>
+                                                    <p/>
+                                                    <field name="phone"/>
+                                                    <p/>
+                                                    <field name="qq"/>
+                                                    <p/>
+                                                    <field name="email"/>
+                                                    <p/>
+                                                    <field name="province_id" required="1"/>
+                                                    <field name="city_id" required="1"/>
+                                                    <field name="county_id"/>
+                                                    <field name="town"/>
+                                                    <field name="detail_address" required='1'/>
+                                                    <p/>
+                                                    <field name="address_func"/>
+                                                    <p/>
+                                                    <field name="note"/>
+                                                    <p/>
+                                                    <field name="supervisor_id"/>
+                                                </div>                                                    
+                                            </div>
                                         </div>
-                                    
-                                    </div>
-                                </t>
+                                    </t>
                                 </templates>
                                 
                             </kanban>
@@ -122,44 +122,59 @@
                             <kanban class="o_kanban_mobile">
                                 <field name="gone"/>
                                 <templates>
-                                    <t t-name="kanban-box">
-                                        <div t-attf-class="oe_kanban_content">
-                                    <a t-if="! read_only_mode" type="delete" style="position: absolute; right: 0; padding: 4px; diplay: inline-block">X</a>
-                                    
-                                        <div name="tags">
-                                <field name="department"/>
-                                <field name="job"/>
-                                <span t-if="record.gone.raw_value" class="badge badge-pill badge-warning">已离职</span>
-                                <p/>
-                                <a type="open">
-                                <field name="contact" required="1"/>
-                                </a>
-                                <p/>
-                                <field name="mobile" required="1"/>
-                                <p/>
-                                <field name="phone"/>
-                                <p/>
-                                <field name="qq"/>
-                                <p/>
-                                <field name="email"/>
-                                <p/>
-                                <field name="province_id" required="1"/>
-                                <field name="city_id" required="1"/>
-                                <field name="county_id"/>
-                                <field name="town"/>
-                                <field name="detail_address" required='1'/>
-                                <p/>
-                                <field name="address_func"/>
-                                <p/>
-                                <field name="note"/>
-                                <p/>
-                                <field name="supervisor_id"/>
+                                    <t t-name="card">
+                                        <div class="oe_kanban_card">
+                                            <div t-attf-class="oe_kanban_content">
+                                                <a t-if="!read_only_mode" type="delete" style="position: absolute; top: 2px; right: 2px; padding: 2px; display: inline-block; z-index: 1;" aria-label="Delete record" title="删除">
+                                                    <i class="fa fa-times" role="img"/>
+                                                </a>
+                                                                                                <!-- 使用 o_kanban_record_body 或 oe_kanban_content 作为内容容器 -->
+                                                <div class="oe_kanban_content p-2">
+                                                    <!-- 使用 div 和 Odoo 的 spacing class (如 mt-1, mb-1, me-1) 代替 <p/> 会更符合现代 Odoo 风格 -->
+                                                    <div>
+                                                        <field name="department" class="oe_inline"/>
+                                                        <field name="job" class="oe_inline ms-1"/>
+                                                        <span t-if="record.gone.raw_value" class="badge badge-pill badge-warning ms-1">已离职</span>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <a type="open">
+                                                            <strong><field name="contact" required="1"/></strong>
+                                                        </a>
+                                                    </div>
+                                                    <div t-if="record.mobile.raw_value" class="mt-1">
+                                                        <i class="fa fa-mobile me-1" role="img" aria-label="Mobile"/> <field name="mobile" required="1"/>
+                                                    </div>
+                                                    <div t-if="record.phone.raw_value" class="mt-1">
+                                                        <i class="fa fa-phone me-1" role="img" aria-label="Phone"/> <field name="phone"/>
+                                                    </div>
+                                                    <div t-if="record.qq.raw_value" class="mt-1">
+                                                        <!-- 可以考虑为 QQ 添加图标 -->
+                                                        <i class="fa fa-qq me-1" role="img" aria-label="QQ"/> <field name="qq"/>
+                                                    </div>
+                                                    <div t-if="record.email.raw_value" class="mt-1">
+                                                        <i class="fa fa-envelope me-1" role="img" aria-label="Email"/> <field name="email"/>
+                                                    </div>
+                                                    <div class="mt-1"> <!-- 地址块 -->
+                                                        <field name="province_id" required="1" options="{'no_open': True}" class="oe_inline"/>
+                                                        <field name="city_id" required="1" options="{'no_open': True}" class="oe_inline"/>
+                                                        <field name="county_id" options="{'no_open': True}" class="oe_inline"/>
+                                                        <field name="town" class="oe_inline"/>
+                                                        <field name="detail_address" required='1'/>
+                                                    </div>
+                                                    <div t-if="record.address_func.raw_value" class="mt-1">
+                                                        <field name="address_func"/>
+                                                    </div>
+                                                    <div t-if="record.note.raw_value" class="mt-1 text-muted">
+                                                        <field name="note"/>
+                                                    </div>
+                                                    <div t-if="record.supervisor_id.raw_value" class="mt-1">
+                                                        <span class="text-muted">上级: </span><field name="supervisor_id"/>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                    
-                                    </div>
-                                </t>
-                                </templates>
-                                
+                                    </t>
+                                </templates>                               
                             </kanban>
                         </field>
                     </page>

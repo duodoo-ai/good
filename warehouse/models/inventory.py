@@ -68,10 +68,10 @@ class WhInventory(models.Model):
         self.delete_confirmed_wh()
         self.state = 'query'
 
-    @api.model
+    @api.model_create_multi
     @create_name
-    def create(self, vals):
-        return super(WhInventory, self).create(vals)
+    def create(self, vals_list):
+        return super(WhInventory, self).create(vals_list)
 
     
     def unlink(self):

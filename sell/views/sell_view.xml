@@ -19,7 +19,7 @@
             		<field name='goods_state' optional="show"/>
 					<field name="received_amount" optional="hide"/>
 					<field name='currency_id'
-						   groups='finance.group_multi_currency' optional="show"/>
+						   groups='base.group_multi_currency' optional="show"/>
 					<field name="ref" optional="show"/>
 					<field name="paid_no_goods" invisible="1"/>
             	</list>
@@ -87,9 +87,9 @@
             					<field name='type' widget='radio'/>
             					<field name='goods_state' readonly='1'/>
 								<field name='currency_id' readonly='1'
-									 groups='finance.group_multi_currency'/>
+									 groups='base.group_multi_currency'/>
 								<field name='pay_base_currency'
-									 groups='finance.group_multi_currency'/>
+									 groups='base.group_multi_currency'/>
 							    <field name='pay_method' options="{'no_open': True, 'no_create': True}"/>
 								<field name="express_type"/>
 							</group>
@@ -199,7 +199,7 @@
 					<field name='total_qty' optional="hide"/>
             		<field name="amount" sum="总金额" groups='sell.group_sell' optional="hide"/>
 					<field name='currency_id'
-						   groups='finance.group_multi_currency' optional="show"/>
+						   groups='base.group_multi_currency' optional="show"/>
                     <field name='state' optional="show"/>
 					
             		<field name='money_state' groups='sell.group_sell' optional="show"/>
@@ -253,7 +253,7 @@
                                 <field name='voucher_id' readonly='1' groups='base.group_no_one'/>
                                 <field name="money_state" readonly="1" groups='base.group_no_one'/>
 								<field name="currency_id" readonly="1"
-									 groups='finance.group_multi_currency'/>
+									 groups='base.group_multi_currency'/>
 								<field name="express_type"/>
 								<field name="express_code"/>
             				</group>
@@ -427,7 +427,7 @@
             		<field name='receipt' string="本次退款" optional="show"/>
             		<field name='date_due' optional="show"/>
 					<field name='currency_id'
-						   groups='finance.group_multi_currency' optional="show"/>
+						   groups='base.group_multi_currency' optional="show"/>
                     <field name='state' optional="show"/>
 					
             		<field name='return_state' optional="show"/>
@@ -477,7 +477,7 @@
 								<field name='voucher_id' readonly='1'/>
             					<field name="return_state" readonly="1"/>
 								<field name='currency_id' readonly='1'
-									   groups='finance.group_multi_currency'/>
+									   groups='base.group_multi_currency'/>
             				</group>
             			</group>
             			<notebook>

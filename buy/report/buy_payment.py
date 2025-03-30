@@ -17,7 +17,7 @@ class BuyPayment(models.TransientModel):
     purchase_amount = fields.Float('采购金额', digits='Amount')
     discount_amount = fields.Float('优惠金额', digits='Amount')
     amount = fields.Float('成交金额', digits='Amount')
-    payment = fields.Float('已付款', digitse='Amount')
+    payment = fields.Float('已付款', digits='Amount')
     balance = fields.Float('应付款余额', digits='Amount')
     payment_rate = fields.Float('付款率(%)')
     note = fields.Char('备注')

@@ -39,6 +39,7 @@
                                   销售前十商品。
     ''',
     'version': '18.0',
+    "license": "AGPL-3",
     'depends': ['warehouse', 'partner_address', 'staff'],
     'data': [
             'data/sell_data.xml',
