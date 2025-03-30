@@ -109,6 +109,7 @@
 										<field name="tax_rate" groups='buy.in_tax_groups' optional="show"/>
 										<field name="tax_amount" sum="合计税额" groups='buy.in_tax_groups' optional="show"/>
 										<field name="subtotal" sum="价税合计的合计" groups='buy.in_tax_groups' optional="show"/>
+										<field name="procure_date" optional="show"/>
 										<field name="note" optional="show"/>
 										<field name='using_attribute' column_invisible='1'/>
 									</list>

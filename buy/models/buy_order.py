@@ -649,6 +649,7 @@ class BuyOrderLine(models.Model):
                             store=True,
                             digits='Amount',
                             help='含税单价 乘以 数量')
+    procure_date = fields.Date('计划交期', help='供应商计划交货日期。采购订单(要求交货日期)+ 料品(供应商备货周期)。')
     note = fields.Char('备注',
                        help='本行备注')
     company_id = fields.Many2one(

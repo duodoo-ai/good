@@ -26,7 +26,7 @@
     科目总账；
     辅助核算余额表。
     ''',
-    'depends': ['core'],
+    'depends': ['core', 'report_docx'],
     'version': '18.0',
     'data': [
         'security/groups.xml',
