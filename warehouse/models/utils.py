@@ -7,25 +7,27 @@ def safe_division(divisor, dividend):
 
 def create_name(method):
     @functools.wraps(method)
-    def func(self, vals):
-        if vals.get('name', '/') == '/':
-            vals.update(
-                {'name': self.env['ir.sequence'].next_by_code(self._name) or '/'})
+    def func(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', '/') == '/':
+                vals.update(
+                    {'name': self.env['ir.sequence'].next_by_code(self._name) or '/'})
 
-        return method(self, vals)
+        return method(self, vals_list)
 
     return func
 
 
 def create_origin(method):
     @functools.wraps(method)
-    def func(self, vals):
-        if hasattr(self, 'get_move_origin'):
-            vals.update({'origin': self.get_move_origin(vals)})
-        else:
-            vals.update({'origin': self._name})
+    def func(self, vals_list):
+        for vals in vals_list:
+            if hasattr(self, 'get_move_origin'):
+                vals.update({'origin': self.get_move_origin(vals)})
+            else:
+                vals.update({'origin': self._name})
 
-        return method(self, vals)
+        return method(self, vals_list)
 
     return func
 
