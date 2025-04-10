@@ -116,6 +116,8 @@ class BuyReceipt(models.Model):
         copy=False,
         help='输入本次付款确认时产生的付款单')
 
+    project_id = fields.Many2one('project', string='项目')
+
     def set_today(self):
         self.date = fields.Date.today()
 
@@ -325,6 +327,7 @@ class BuyReceipt(models.Model):
             'voucher_id': voucher_id and voucher_id.id,
             'goods_id': goods_id and goods_id.id,
             'goods_qty': goods_qty,
+            'auxiliary_id':self.project_id.auxiliary_id.id,
         })
         return voucher
 

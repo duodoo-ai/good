@@ -241,6 +241,8 @@ class SellOrder(models.Model):
     goods_id = fields.Many2one(
         'goods', related='line_ids.goods_id', string='商品') #用于在列表上根据商品搜索
 
+    project_id = fields.Many2one('project', string='项目')
+
     @api.depends('money_order_id.state','goods_state')
     def _compute_paid_no_goods(self):
         for o in self:
@@ -428,6 +430,7 @@ class SellOrder(models.Model):
             'address_id': self.address_id.id,
             'mobile': self.mobile,
             'express_type': self.express_type,
+            'project_id': self.project_id.id,
         })
         if self.type == 'sell':
             delivery_id.write({'line_out_ids': [

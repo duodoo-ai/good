@@ -25,7 +25,7 @@ class Project(models.Model):
     _name = 'project'
     _description = '项目'
     _inherits = {'auxiliary.financing': 'auxiliary_id'}
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread','project']
 
     @api.depends('task_ids.hours')
     def _compute_hours(self):
@@ -33,6 +33,8 @@ class Project(models.Model):
         for Project in self:
             for Task in Project.task_ids:
                 Project.hours += Task.hours
+
+    project_name = fields.Char(string='项目名称', related='auxiliary_id.name', store=True)
 
     type_id = fields.Many2one(
         string='分类',

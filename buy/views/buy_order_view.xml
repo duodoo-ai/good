@@ -85,6 +85,7 @@
 								<field name="pay_method" readonly="state != 'draft'"/>
 								<field name="express_type" readonly="state != 'draft'"/>
 								<field name="term_id" readonly="state != 'draft'"/>
+								<field name="project_id" readonly="state!='draft'"/>
 							</group>
 						</group>
 						<notebook>

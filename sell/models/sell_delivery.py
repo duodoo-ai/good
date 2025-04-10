@@ -112,6 +112,8 @@ class SellDelivery(models.Model):
         copy=False,
         help='输入本次收款确认时产生的收款单')
 
+    project_id = fields.Many2one('project', string='项目')
+
     def set_today(self):
         self.date = fields.Date.today()
 
@@ -340,6 +342,7 @@ class SellDelivery(models.Model):
             'voucher_id': voucher and voucher.id,
             'goods_qty': goods_qty,
             'goods_id': goods_id and goods_id.id,
+            'auxiliary_id': self.project_id.auxiliary_id.id,
         })
         return voucher_line
 

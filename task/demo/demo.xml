@@ -3,6 +3,7 @@
 		<!-- 项目数据 -->
 		<record id="project_gooderp" model="project">
 			<field name="name">GoodERP</field>
+			<field name="project_name">GoodERP</field>
 			<field name="code">gooderp</field>
         	<field name="type">project</field>
 		</record>

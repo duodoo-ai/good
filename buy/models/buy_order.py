@@ -249,6 +249,7 @@ class BuyOrder(models.Model):
         help='输入预付款确认时产生的预付款单')
 
     details = fields.Html('明细',compute='_compute_details')
+    project_id = fields.Many2one('project', string='项目')
 
     @api.depends('money_order_id.state','goods_state')
     def _compute_paid_no_goods(self):
@@ -427,6 +428,7 @@ class BuyOrder(models.Model):
             'currency_id': self.currency_id.id,
             'currency_rate': self.env['res.currency'].get_rate_silent(
                 self.date, self.currency_id.id) or 0,
+            'project_id': self.project_id.id,
         })
         if self.type == 'buy':
             receipt_id.write({'line_in_ids': [

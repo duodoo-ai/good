@@ -62,6 +62,7 @@
                                 <field name='currency_rate' required="currency_id"
                                        groups='base.group_multi_currency'
                                        readonly="state!='draft'"/>
+                                <field name="project_id" readonly="state!='draft'"/>
                             </group>
                             <group>
                                 <field name="ref" readonly="state!='draft'"/>

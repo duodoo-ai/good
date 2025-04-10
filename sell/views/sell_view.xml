@@ -92,6 +92,7 @@
 									 groups='base.group_multi_currency'/>
 							    <field name='pay_method' options="{'no_open': True, 'no_create': True}"/>
 								<field name="express_type"/>
+								<field name="project_id" readonly="state!='draft'"/>
 							</group>
             			</group>
             			<notebook>
@@ -243,6 +244,7 @@
             					<field name="warehouse_id"/>
 								<field name="warehouse_dest_id" invisible="1"/>
 								<field name="is_return" invisible="1"/>
+								<field name="project_id" readonly="state!='draft'"/>
             				</group>
             				<group>
 							    <field name="ref"/>
