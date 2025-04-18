@@ -484,7 +484,6 @@ class WhIn(models.Model):
     inventory_ids = fields.One2many('wh.inventory', 'in_id', '盘点单',
                                     help='其他入库单行对应的盘点单行，盘盈的情况')
 
-    
     def approve_order(self):
         res = super(WhIn, self).approve_order()
         for order in self:
@@ -492,7 +491,6 @@ class WhIn(models.Model):
 
         return res
 
-    
     def cancel_approved_order(self):
         res = super(WhIn, self).cancel_approved_order()
         for order in self:

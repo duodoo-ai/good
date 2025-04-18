@@ -371,7 +371,6 @@ class WhMove(models.Model):
             'approve_date': False,
         })
 
-    
     def write(self, vals):
         """
         作废明细行
@@ -383,7 +382,6 @@ class WhMove(models.Model):
 
         return super(WhMove, self).write(vals)
 
-    
     def create_zero_wh_in(self, wh_in, model_name):
         """
         创建一个缺货向导
@@ -433,8 +431,8 @@ class WhMove(models.Model):
                 'date': today,
                 'line_in_ids': line_in_ids}
             return self.env[model_name].with_context(
-                {'active_model':model_name}
-                ).open_dialog('goods_inventory', {
+                {'active_model': model_name}
+            ).open_dialog('goods_inventory', {
                 'message': all_line_message,
                 'args': [vals],
             })

@@ -303,7 +303,6 @@ class WhMoveLine(models.Model):
     def get_real_cost_unit(self):
         self.ensure_one()
         return safe_division(self.cost, self.goods_qty)
-
     
     def name_get(self):
         res = []
@@ -355,7 +354,6 @@ class WhMoveLine(models.Model):
 
     def prev_action_done(self):
         pass
-
     
     def action_done(self):
         for line in self:
@@ -451,7 +449,6 @@ class WhMoveLine(models.Model):
             if wml.env.context.get('type') == 'in' and wml.goods_id:
                 wml.cost_unit = wml.goods_id.cost
 
-    
     @api.onchange('goods_id')
     def onchange_goods_id(self):
         if self.goods_id:
@@ -481,7 +478,6 @@ class WhMoveLine(models.Model):
 
         return {'domain': {'lot_id': self.compute_lot_domain()}}
 
-    
     @api.onchange('warehouse_id')
     def onchange_warehouse_id(self):
         if not self.warehouse_id:
@@ -492,7 +488,6 @@ class WhMoveLine(models.Model):
 
         return {'domain': {'lot_id': self.compute_lot_domain()}}
 
-    
     @api.onchange('attribute_id')
     def onchange_attribute_id(self):
         if not self.attribute_id:
@@ -534,7 +529,6 @@ class WhMoveLine(models.Model):
             self.price = price
         self.discount_amount = self.goods_qty * self.price * self.discount_rate * 0.01
 
-    
     @api.onchange('discount_amount')
     def onchange_discount_amount(self):
         if not self.goods_id:

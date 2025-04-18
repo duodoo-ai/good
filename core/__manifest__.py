@@ -19,6 +19,7 @@
     'version': '18.0',
     'depends': ['web',
                 'mail',
+                'common_dialog',
                 ],
     'excludes': ['product'],
     'demo': [

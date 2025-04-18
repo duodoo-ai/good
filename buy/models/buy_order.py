@@ -338,6 +338,14 @@ class BuyOrder(models.Model):
                 raise UserError('外贸免税')
         if not self.bank_account_id and self.prepayment:
             raise UserError('预付款不为空时，请选择结算账户')
+        if not self.amount and self.env.context.get('func', '') != 'amount_not_value':
+            vals = {}
+            return self.env[self.sudo()._name].with_context(
+                {'active_model': self.sudo()._name}
+            ).open_dialog('amount_not_value', {
+                'message': '当前采购单价格为0，是否继续进行?',
+                'args': [vals],
+            })
         # 采购预付款生成付款单
         money_order = self.generate_payment_order()
         self.buy_generate_receipt()
@@ -347,6 +355,11 @@ class BuyOrder(models.Model):
             'money_order_id': money_order and money_order.id,
             'state': 'done',  # 为保证审批流程顺畅，否则，未审批就可审核
         })
+
+    def amount_not_value(self, vals):
+        for line in self.line_ids:
+            line.onchange_price()
+        self.buy_order_done()
 
     def buy_order_draft(self):
         '''撤销确认采购订单'''

@@ -107,7 +107,7 @@ class BuyReceipt(models.Model):
     currency_id = fields.Many2one('res.currency',
                                   '外币币别',
                                   help='外币币别')
-    currency_rate = fields.Float('汇率',digits='Price')
+    currency_rate = fields.Float('汇率', digits='Price')
     delivery_fee = fields.Float('运费')
     money_order_id = fields.Many2one(
         'money.order',
@@ -149,7 +149,7 @@ class BuyReceipt(models.Model):
             name = self._name
         else:
             name = 'buy.return'
-            
+
         for vals in vals_list:
             if vals.get('name', '/') == '/':
                 vals['name'] = self.env['ir.sequence'].next_by_code(name) or '/'
@@ -259,9 +259,11 @@ class BuyReceipt(models.Model):
         if not self.is_return:
             if not self.invoice_by_receipt:
                 return False
-            amount = sum(line.buy_line_id.price_taxed*line.goods_qty
-                         for line in self.line_in_ids)
-            tax_amount = sum(line.tax_amount for line in self.line_in_ids)
+            amount = 0
+            tax_amount = 0
+            for line in self.line_in_ids:
+                amount += line.price_taxed * line.goods_qty
+                tax_amount += line.tax_amount
         else:
             amount = -self.amount
             tax_amount = - sum(line.tax_amount for line in self.line_out_ids)
@@ -302,7 +304,7 @@ class BuyReceipt(models.Model):
             'partner_id': self.partner_id.id,
             'bank_name': self.partner_id.bank_name,
             'bank_num': self.partner_id.bank_num,
-            'date' : fields.Date.context_today(self),
+            'date': fields.Date.context_today(self),
             'line_ids':
                 [(0, 0, line) for line in money_lines],
             'source_ids':
@@ -341,7 +343,7 @@ class BuyReceipt(models.Model):
         采购退货单生成的金额为负
         '''
         self.ensure_one()
-        vouch_id = self.env['voucher'].create({'date': self.date, 'ref': '%s,%s' % (self._name, self.id)})
+        vouch_id = self.env['voucher'].sudo().create({'date': self.date, 'ref': '%s,%s' % (self._name, self.id)})
 
         sum_amount = 0
         if not self.is_return:
@@ -349,7 +351,8 @@ class BuyReceipt(models.Model):
                 if line.amount:
                     # 借方明细
                     self._create_voucher_line(line.goods_id.category_id.account_id,
-                                              line.amount + line.share_cost, 0, vouch_id, line.goods_id, line.goods_qty, False)
+                                              line.amount + line.share_cost, 0, vouch_id, line.goods_id, line.goods_qty,
+                                              False)
                 sum_amount += line.amount
 
             if sum_amount:
@@ -389,7 +392,7 @@ class BuyReceipt(models.Model):
     def buy_receipt_done(self):
         '''审核采购入库单/退货单，更新本单的付款状态/退款状态，并生成结算单和付款单'''
         self.ensure_one()
-        
+
         # 入库单/退货单 生成结算单
         invoice_id = self._receipt_make_invoice()
 
@@ -424,7 +427,8 @@ class BuyReceipt(models.Model):
             if self.is_return and self.payment:
                 return True
             #产生新的入库单时，如果已经存在草稿的入库单时，先将已经存在的草稿进行删除
-            self.env['buy.receipt'].search(['&',('state', '=', 'draft'),'&',('order_id','=', self.order_id.id),('is_return', '=', False)]).unlink()                           
+            self.env['buy.receipt'].search(['&', ('state', '=', 'draft'), '&', ('order_id', '=', self.order_id.id),
+                                            ('is_return', '=', False)]).unlink()
             return self.order_id.buy_generate_receipt()
 
     def buy_receipt_draft(self):
@@ -520,7 +524,7 @@ class BuyReceipt(models.Model):
                     'goods_qty': qty,
                     'price_taxed': line.price_taxed,
                     'price': line.price,
-                    'tax_rate':line.tax_rate,
+                    'tax_rate': line.tax_rate,
                     'cost_unit': line.cost_unit,
                     'discount_rate': line.discount_rate,
                     'discount_amount': line.discount_amount,
@@ -571,9 +575,9 @@ class WhMoveLine(models.Model):
         order_id = self.buy_line_id and self.buy_line_id.order_id.id or self.env.context.get('order_id')
         if order_id:
             line_domain = [
-                    ('order_id', '=', order_id),
-                    ('goods_id', '=', self.goods_id.id)
-                ]
+                ('order_id', '=', order_id),
+                ('goods_id', '=', self.goods_id.id)
+            ]
             # 如果行有属性，添加进搜索条件
             if self.attribute_id:
                 line_domain.append(('attribute_id', '=', self.attribute_id.id))
@@ -592,7 +596,7 @@ class WhMoveLine(models.Model):
                 self.plan_date = line.order_id.planned_date
             else:
                 raise UserError('无此商品的订单行')
-    
+
     @api.onchange('attribute_id')
     def onchange_attribute_id(self):
         '''当订单行的商品属性变化时，计算准确的采购订单行'''

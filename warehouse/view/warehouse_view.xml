@@ -316,7 +316,8 @@
                         groups='goods.multi_attrs_groups' optional="show"/>
                     <field name="warehouse_id" invisible="1"/>
                     <field name="warehouse_dest_id" invisible="1"/>
-                    <field name='lot_id'
+                    <field name='lot' string="批号" readonly="1" force_save="1"/>
+                    <field name='lot_id'  string="选择批号"
                         groups='goods.batch_groups'
                         readonly="not using_batch" required="using_batch"
                         context="{'lot': True}"
@@ -343,7 +344,6 @@
                     <field name='force_batch_one' column_invisible='1'/>
                     <field name='lot_qty' column_invisible='1'/>
                     <field name='lot_uos_qty' column_invisible='1'/>
-                    <field name='lot' column_invisible='1'/>
                     <field name='type' column_invisible='1'/>
                     <field name="all_lack" optional="hide"/>
                     <field name="wh_lack" optional="hide"/>
