@@ -347,7 +347,6 @@
                     <field name='type' column_invisible='1'/>
                     <field name="all_lack" optional="hide"/>
                     <field name="wh_lack" optional="hide"/>
-                    <field name="move_id" optional="hide"/>
                     <field name="bill_date" optional="hide"/>
                     <field name="bill_finance_category_id" optional="hide"/>
                     <field name="id" optional="hide"/>
@@ -383,7 +382,6 @@
                     <field name='using_attribute' column_invisible='1'/>
                     <field name='using_batch' column_invisible='1'/>
                     <field name='force_batch_one' column_invisible='1'/>
-                    <field name="move_id" optional="hide"/>
                     <field name="bill_date" optional="hide"/>
                     <field name="bill_finance_category_id" optional="hide"/>
                 </list>
@@ -429,7 +427,6 @@
                     <field name='location_id' domain="[('warehouse_id', '=', parent.warehouse_dest_id)]" options="{'no_open': True, 'no_create': True}" optional="show"/>
                     <field name="all_lack" optional="hide"/>
                     <field name="wh_lack" optional="hide"/>
-                    <field name="move_id" optional="hide"/>
                     <field name="bill_date" optional="hide"/>
                     <field name="bill_finance_category_id" optional="hide"/>
                 </list>
