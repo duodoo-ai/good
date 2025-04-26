@@ -153,8 +153,7 @@ class WhMoveLine(models.Model):
     lot_id = fields.Many2one('wh.move.line', '批号',
                              domain="[('goods_id', '=', goods_id), ('state', '=', 'done'), ('lot', '!=', False), "
                                     "('qty_remaining', '>', 0), ('warehouse_dest_id', '=', warehouse_id)]",
-                             help='该单据行对应的商品的批号，一般是出库单行',
-                             display_name='lot')
+                             help='该单据行对应的商品的批号，一般是出库单行')
     lot_qty = fields.Float(related='lot_id.qty_remaining', string='批号数量',
                            digits='Quantity',
                            help='该单据行对应的商品批号的商品剩余数量')

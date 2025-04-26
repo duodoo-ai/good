@@ -165,7 +165,7 @@ class Staff(models.Model):
         ''' 验证 work_email 合法性 '''
         for self in selfs:
             if self.work_email:
-                res = re.match('^[a-zA-Z0-9_-_.]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$', self.work_email)
+                res = re.match('^[a-zA-Z0-9_-_.]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$', self.work_email)
                 if not res:
                     raise UserError('请检查邮箱格式是否正确: %s' % self.work_email)
 
