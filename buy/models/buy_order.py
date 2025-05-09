@@ -62,7 +62,7 @@ class BuyOrder(models.Model):
     def _default_warehouse_dest_impl(self):
         if self.env.context.get('warehouse_dest_type'):
             return self.env['warehouse'].get_warehouse_by_type(
-                self.env.context.get('warehouse_dest_type'))
+                self.env.context.get('warehouse_dest_type'), False)
 
     @api.model
     def _default_warehouse_dest(self):

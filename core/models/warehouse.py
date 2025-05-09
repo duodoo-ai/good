@@ -62,7 +62,7 @@ class Warehouse(models.Model):
 
         return res
 
-    def get_warehouse_by_type(self, _type):
+    def get_warehouse_by_type(self, _type, need_user_ids=True):
         '''返回指定类型的第一个仓库'''
         if not _type or _type not in [
                 _type[0] for _type in self.WAREHOUSE_TYPE]:
@@ -70,8 +70,7 @@ class Warehouse(models.Model):
 
         domain = [('type', '=', _type)]
         # 仓库管理员带出有权限的仓库作为默认值
-        if _type == 'stock' and self.env.user.has_group(
-                                    'warehouse.group_warehouse'):
+        if _type == 'stock' and self.env.user.has_group('warehouse.group_warehouse') and need_user_ids:
             # 由于权限组在仓库模块，这里core模块测试用例测不到
             domain += ['|', ('user_ids', '=', False),
                        ('user_ids', 'in', self._uid)]

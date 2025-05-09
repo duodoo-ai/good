@@ -66,7 +66,7 @@ class SellOrder(models.Model):
     def _default_warehouse_impl(self):
         if self.env.context.get('warehouse_type'):
             return self.env['warehouse'].get_warehouse_by_type(
-                self.env.context.get('warehouse_type'))
+                self.env.context.get('warehouse_type'), False)
 
     def _get_received_amount(selfs):
         '''计算销售订单收款/退款状态'''
