@@ -87,7 +87,7 @@
                         </group>
 
                         <group>
-                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' />
+                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' readonly="state != 'draft'"/>
                         </group>
 
                         <group >

@@ -68,36 +68,36 @@
             					<field name='partner_id' required='1'
             						domain="[('c_category_id', '!=', False)]"
 						        options="{'no_open': True, 'no_create': True}"
-            						context="{'list_view_ref': 'core.customer_list'}"/>
-            					<field name='contact'/>
+            						context="{'list_view_ref': 'core.customer_list'}" readonly="state != 'draft'"/>
+            					<field name='contact' readonly="state != 'draft'"/>
             				    <field name='address_id'
-            				        options="{'no_open': True, 'no_create': True}"/>
-            				    <field name='mobile'/>
+            				        options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
+            				    <field name='mobile' readonly="state != 'draft'"/>
             					<field name='user_id' readonly="1"
                                        options="{'no_open': True, 'no_create': True}"/>
-            					<field name='date'/>
-            					<field name='warehouse_id'/>
-								<field name='term_id'/>
-								<field name='pol'/>
-								<field name='pod'/>
+            					<field name='date' readonly="state != 'draft'"/>
+            					<field name='warehouse_id' readonly="state != 'draft'"/>
+								<field name='term_id' readonly="state != 'draft'"/>
+								<field name='pol' readonly="state != 'draft'"/>
+								<field name='pod' readonly="state != 'draft'"/>
             				</group>
             				<group>
-							    <field name="ref"/>
-            					<field name='delivery_date'/>
-            					<field name='type' widget='radio'/>
+							    <field name="ref" readonly="state != 'draft'"/>
+            					<field name='delivery_date' readonly="state != 'draft'"/>
+            					<field name='type' widget='radio' readonly="state != 'draft'"/>
             					<field name='goods_state' readonly='1'/>
 								<field name='currency_id' readonly='1'
 									 groups='base.group_multi_currency'/>
 								<field name='pay_base_currency'
-									 groups='base.group_multi_currency'/>
-							    <field name='pay_method' options="{'no_open': True, 'no_create': True}"/>
-								<field name="express_type"/>
-								<field name="project_id" readonly="state!='draft'"/>
+									 groups='base.group_multi_currency' readonly="state != 'draft'"/>
+							    <field name='pay_method' options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
+								<field name="express_type" readonly="state != 'draft'"/>
+								<field name="project_id" readonly="state != 'draft'"/>
 							</group>
             			</group>
             			<notebook>
             				<page name="lines" string="销售订单行">
-            					<field name='line_ids'>
+            					<field name='line_ids' readonly="state != 'draft'">
                  					<list string='销售订单行' editable='bottom'>
                  						<field name='goods_id' domain="[('not_saleable','=',False)]" optional="show"/>
                  						<field name='attribute_id'
@@ -121,14 +121,14 @@
 				 				<field name="note" placeholder="暂无备注信息"/>
 				 				<group>
                         			<group>
-										<field name="discount_amount" groups='sell.sell_discount_groups'/>
+										<field name="discount_amount" groups='sell.sell_discount_groups' readonly="state != 'draft'"/>
                             			<field name="amount"/>
 										<field name="received_amount"/>
 										<field name="net_weight"/>
                         			</group>
                         			<group>
-										<field name="pre_receipt"/>
-                            			<field name="bank_account_id"/>
+										<field name="pre_receipt" readonly="state != 'draft'"/>
+                            			<field name="bank_account_id" readonly="state != 'draft'"/>
                             			<field name="money_order_id"/>
                         			</group>
                     			</group>
@@ -235,19 +235,19 @@
 						        	options="{'no_create': True}"
             						domain="[('c_category_id', '!=', False)]"
             						context="{'form_view_ref': 'core.customer_address_form'}"/>
-            				    <field name='contact'/>
-            				    <field name="address_id" options="{'no_open': True, 'no_create': True}"/>
-            				    <field name="mobile"/>
+            				    <field name='contact' readonly="state!='draft'"/>
+            				    <field name="address_id" options="{'no_open': True, 'no_create': True}" readonly="state!='draft'"/>
+            				    <field name="mobile" readonly="state!='draft'"/>
             					<field name='user_id'
-                                       options="{'no_open': True, 'no_create': True}"/>
+                                       options="{'no_open': True, 'no_create': True}" readonly="state!='draft'"/>
             					<field name='date' string="出库日期" readonly="state!='draft'"/>
-            					<field name="warehouse_id"/>
+            					<field name="warehouse_id" readonly="state!='draft'"/>
 								<field name="warehouse_dest_id" invisible="1"/>
 								<field name="is_return" invisible="1"/>
 								<field name="project_id" readonly="state!='draft'"/>
             				</group>
             				<group>
-							    <field name="ref"/>
+							    <field name="ref" readonly="state!='draft'"/>
             					<field name='date_due' required='1' readonly="state!='draft'"/>
                                 <field name='order_id' readonly='1' groups='sell.sell_groups'/>
 								<field name='finance_category_id' invisible="1"/>
@@ -256,8 +256,8 @@
                                 <field name="money_state" readonly="1" groups='base.group_no_one'/>
 								<field name="currency_id" readonly="1"
 									 groups='base.group_multi_currency'/>
-								<field name="express_type"/>
-								<field name="express_code"/>
+								<field name="express_type" readonly="state!='draft'"/>
+								<field name="express_code" readonly="state!='draft'"/>
             				</group>
             			</group>
             			<notebook>
@@ -336,7 +336,7 @@
 			            </notebook>
 		 				<group>
                 			<group>
-								<field name="discount_amount" string="抹零" groups='sell.sell_discount_groups'/>
+								<field name="discount_amount" string="抹零" groups='sell.sell_discount_groups' readonly="state!='draft'"/>
                     			<field name="amount" groups='sell.group_sell'/>
                     			<field name="partner_cost" readonly="state!='draft'"/>
                 			</group>
@@ -461,13 +461,13 @@
 						        options="{'no_open': True, 'no_create': True}"
             						domain="[('c_category_id', '!=', False)]"
             						context="{'form_view_ref': 'core.customer_address_form'}"/>
-            					<field name='contact'/>
-            				    <field name="address_id" options="{'no_open': True, 'no_create': True}"/>
-            				    <field name="mobile"/>
+            					<field name='contact' readonly="state != 'draft'"/>
+            				    <field name="address_id" options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
+            				    <field name="mobile" readonly="state != 'draft'"/>
             					<field name='user_id'
-                                       options="{'no_open': True, 'no_create': True}"/>
+                                       options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
             					<field name='date' readonly="state!='draft'"/>
-            					<field name="warehouse_dest_id"/>
+            					<field name="warehouse_dest_id" readonly="state != 'draft'"/>
 								<field name="warehouse_id" invisible="1"/>
 								<field name="is_return" invisible="1"/>
             				</group>
@@ -550,7 +550,7 @@
                         </group>
 		 				<group>
                 			<group>
-								<field name="discount_amount" groups='sell.sell_discount_groups'/>
+								<field name="discount_amount" groups='sell.sell_discount_groups' readonly="state != 'draft'"/>
                     			<field name="amount" groups='sell.group_sell'/>
                     			<field name="partner_cost" readonly="state!='draft'"/>
                     			<field name="create_uid" readonly="1" string="制单人"/>
@@ -630,16 +630,16 @@
                         <group>
                             <field name="order_id" required="1"
                             	domain="[('state', '=', 'done'), ('type', '=', 'sell')]"
-                            	options="{'no_create': True}"/>
+                            	options="{'no_create': True}" readonly="state != 'draft'"/>
 							<field name='user_id'
-								   options="{'no_open': True, 'no_create': True}"/>
+								   options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
                         </group>
                         <group>
-							<field name="change_type" required="1"/>
-                        	<field name="date" required="1"/>
+							<field name="change_type" required="1" readonly="state != 'draft'"/>
+                        	<field name="date" required="1" readonly="state != 'draft'"/>
                         </group>
                     </group>
-                    <field name="line_ids">
+                    <field name="line_ids" readonly="state != 'draft'">
                     	<list string="销售变更单行" editable="bottom">
                             <field name='goods_id' required='1' domain="[('not_saleable','=',False)]" optional="show"/>
                             <field name='attribute_id'

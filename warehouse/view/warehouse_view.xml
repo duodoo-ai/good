@@ -461,7 +461,7 @@
                                 <field name='user_id'
                                        options="{'no_open': True, 'no_create': True}"
                                        readonly="state == 'done'"/>
-                                <field name="auxiliary_id"/>
+                                <field name="auxiliary_id" readonly="state != 'draft'"/>
                             </group>
                             <group>
                                 <field name='type' required='1' readonly="state!='draft'" />
@@ -488,7 +488,7 @@
                         </notebook>
 
                         <group>
-                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' />
+                            <field name='note' nolabel='1' colspan="2" placeholder='备注...'  readonly="state != 'draft'"/>
                         </group>
                         <group>
                             <field name='qc_result' widget='pdf_viewer'
@@ -584,7 +584,7 @@
                                 <field name='user_id'
                                        options="{'no_open': True, 'no_create': True}"
                                        readonly="state == 'done'"/>
-                                <field name="auxiliary_id"/>
+                                <field name="auxiliary_id" readonly="state != 'draft'"/>
                                 <field name='is_init' readonly="state!='draft'"/>
                             </group>
                             <group>
@@ -609,7 +609,7 @@
                         </notebook>
 
                         <group>
-                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' />
+                            <field name='note' nolabel='1' colspan="2" placeholder='备注...'  readonly="state != 'draft'"/>
                         </group>
                         <group>
                             <field name='qc_result' widget='pdf_viewer'
@@ -702,12 +702,12 @@
                         <group>
                             <group>
                                 <field name='user_id'
-                                    options="{'no_open': True, 'no_create': True}"/>
-                                <field name='warehouse_id'/>
+                                    options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'"/>
+                                <field name='warehouse_id' readonly="state != 'draft'"/>
                             </group>
                             <group>
                                 <field name='date' required='1' readonly="state!='draft'" />
-                                <field name='warehouse_dest_id'/>
+                                <field name='warehouse_dest_id' readonly="state != 'draft'"/>
                             </group>
                         </group>
 
@@ -724,7 +724,7 @@
                         </notebook>
 
                         <group>
-                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' />
+                            <field name='note' nolabel='1' colspan="2" placeholder='备注...' readonly="state != 'draft'"/>
                         </group>
                         <group>
                             <field name='qc_result' widget='pdf_viewer'

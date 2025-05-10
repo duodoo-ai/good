@@ -148,10 +148,10 @@
                         </group>
                         <group>
                             <group>
-                                <field name='delivery_fee'/>
+                                <field name='delivery_fee' readonly="state != 'draft'"/>
                                 <field name="discount_amount" groups='buy.buy_discount_groups'
-                                string="抹零"/>
-                                <field name="amount" groups='buy.group_buy'/>
+                                string="抹零" readonly="state != 'draft'"/>
+                                <field name="amount" groups='buy.group_buy' readonly="state != 'draft'"/>
                             </group>
                             <group>
                                 <field name="payment" readonly="state!='draft'"
@@ -273,7 +273,7 @@
                                    options="{'no_open': True, 'no_create': True}"/>
                             <field name="date" required="1" readonly="state!='draft'"/>
                             <field name="is_return" readonly="1" invisible="1"/>
-                            <field name="warehouse_id"/>
+                            <field name="warehouse_id" readonly="state != 'draft'"/>
                         </group>
                         <group>
                         	<field name="date_due" required="1" readonly="state!='draft'"/>
@@ -360,7 +360,7 @@
                     </group>
                     <group>
                         <group>
-                            <field name="discount_amount" groups='buy.buy_discount_groups'/>
+                            <field name="discount_amount" groups='buy.buy_discount_groups' readonly="state != 'draft'"/>
                             <field name="amount" groups='buy.group_buy'/>
                         </group>
                         <group>
