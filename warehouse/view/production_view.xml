@@ -36,7 +36,7 @@
                             <field name='line_parent_ids' nolabel='1' colspan="2">
                                 <list editable='bottom'>
                                     <field name='goods_id' required='1' />
-                                    <field name='attribute_id' domain="[('goods_id', '=', goods_id)]"/>
+                                    <field name='attribute_id' domain="[('goods_id', '=', goods_id)]" groups='goods.multi_attrs_groups'/>
                                     <field name='goods_qty' required='1' />
                                     <field name="last_cost" groups='goods.view_cost_groups' sum="合计"/>
                                 </list>
@@ -47,8 +47,7 @@
                             <field name='line_child_ids' nolabel='1' colspan="2">
                                 <list editable='bottom'>
                                     <field name='goods_id' required='1' />
-                                     <field name='attribute_id' domain="[('goods_id', '=', goods_id)]"/>
-                                     <field name='designator'/>
+                                     <field name='attribute_id' domain="[('goods_id', '=', goods_id)]" groups='goods.multi_attrs_groups'/>
                                     <field name='goods_qty' required='1' />
                                     <field name="last_cost" groups='goods.view_cost_groups' sum="合计"/>
                                 </list>
@@ -479,7 +478,6 @@
                                         required="using_attribute"
                                         readonly="not using_attribute or state=='done'"
                                         groups='goods.multi_attrs_groups' optional="show"/>
-                                    <field name='designator' invisible="1"/>
                                     <field name="warehouse_id" invisible="1"/>
                                     <field name='lot_id' string="发料批号"
                                             groups='goods.batch_groups'

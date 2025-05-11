@@ -562,12 +562,6 @@ msgstr ""
 "tax + tax amount"
 
 #. module: warehouse
-#: model:ir.model.fields,field_description:warehouse.field_wh_bom_line__designator
-#: model:ir.model.fields,field_description:warehouse.field_wh_move_line__designator
-msgid "位号"
-msgstr "Warehouse Location Reference"
-
-#. module: warehouse
 #: model_terms:ir.ui.view,arch_db:warehouse.outsource_form
 #: model_terms:ir.ui.view,arch_db:warehouse.wh_assembly_form
 #: model_terms:ir.ui.view,arch_db:warehouse.wh_disassembly_form

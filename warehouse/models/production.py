@@ -152,7 +152,6 @@ class WhAssembly(models.Model):
                 line_out_ids.append((0,0,{
                     'goods_id': line.goods_id.id,
                     'attribute_id': line.attribute_id.id,
-                    'designator': line.designator,
                     'warehouse_id': warehouse_id.id,
                     'warehouse_dest_id': self.env[
                         'warehouse'].get_warehouse_by_type('production'),
@@ -467,7 +466,6 @@ class WhAssembly(models.Model):
                     'goods_uos_qty': line.goods_qty / line.goods_id.conversion,
                     'uos_id': line.goods_id.uos_id.id,
                     'attribute_id': line.attribute_id.id,
-                    'designator': line.designator,
                 }))
             self.line_in_ids = False
             self.line_out_ids = False
@@ -657,7 +655,6 @@ class OutSource(models.Model):
                 line_out_ids.append((0,0,{
                     'goods_id': line.goods_id.id,
                     'attribute_id': line.attribute_id.id,
-                    'designator': line.designator,
                     'warehouse_id': warehouse_id.id,
                     'warehouse_dest_id': self.env['warehouse'].get_warehouse_by_type('production'),
                     'uom_id': line.goods_id.uom_id.id,
@@ -703,7 +700,6 @@ class OutSource(models.Model):
                 line_out_ids.append((0,0,{
                     'goods_id': line.goods_id.id,
                     'attribute_id': line.attribute_id.id,
-                    'designator': line.designator,
                     'warehouse_id': warehouse_id.id,
                     'warehouse_dest_id': self.env[
                         'warehouse'].get_warehouse_by_type('production').id,
@@ -1521,7 +1517,6 @@ class WhDisassembly(models.Model):
                 line_out_ids.append((0,0,{
                     'goods_id': line.goods_id,
                     'attribute_id': line.attribute_id.id,
-                    'designator': line.designator,
                     'warehouse_id': self.env[
                         'warehouse'].get_warehouse_by_type('production').id,
                     'warehouse_dest_id': warehouse_id.id,
@@ -1720,7 +1715,6 @@ class WhBomLine(models.Model):
         default=1.0,
         help='子件行/组合件行上的商品数量')
     attribute_id = fields.Many2one('attribute', '属性', ondelete='restrict')
-    designator = fields.Char('位号')     #电子行业用，需带到单据上
     last_cost = fields.Float('最近成本', digits='Amount', compute='_get_last_cost')
     company_id = fields.Many2one(
         'res.company',

@@ -329,7 +329,7 @@ class BuyReceipt(models.Model):
             'voucher_id': voucher_id and voucher_id.id,
             'goods_id': goods_id and goods_id.id,
             'goods_qty': goods_qty,
-            'auxiliary_id':self.project_id.auxiliary_id.id,
+            'auxiliary_id':self.project_id.auxiliary_id.id if self.project_id else False,
         })
         return voucher
 

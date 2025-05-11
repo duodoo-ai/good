@@ -141,7 +141,6 @@ class WhMoveLine(models.Model):
                                      help='该单据行对应的商品是否存在属性，存在True否则False')
     attribute_id = fields.Many2one('attribute', '属性', ondelete='restrict', index=True, 
                                    help='该单据行对应的商品的属性')
-    designator = fields.Char('位号')
     using_batch = fields.Boolean(related='goods_id.using_batch', string='批号管理',
                                  readonly=True,
                                  help='该单据行对应的商品是否使用批号管理')

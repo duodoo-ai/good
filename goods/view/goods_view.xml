@@ -32,7 +32,7 @@
 							<group>
 							    <field name='code'/>
 								<field name='name' required='1'/>
-								<field name='uom_id' required='1' />
+								<field name='uom_id' required='1' options="{'no_open': True, 'no_create': True}"/>
 							</group>
 							<group>
 								<field name="priority" widget="priority"/>

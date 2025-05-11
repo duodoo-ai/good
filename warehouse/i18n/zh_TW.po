@@ -576,12 +576,6 @@ msgid "价税合计,有不含税金额+税额计算得来"
 msgstr "價稅合計,有不含稅金額+稅額計算得來"
 
 #. module: warehouse
-#: model:ir.model.fields,field_description:warehouse.field_wh_bom_line__designator
-#: model:ir.model.fields,field_description:warehouse.field_wh_move_line__designator
-msgid "位号"
-msgstr "位號"
-
-#. module: warehouse
 #: model_terms:ir.ui.view,arch_db:warehouse.outsource_form
 #: model_terms:ir.ui.view,arch_db:warehouse.wh_assembly_form
 #: model_terms:ir.ui.view,arch_db:warehouse.wh_disassembly_form
