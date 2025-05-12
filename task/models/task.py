@@ -346,6 +346,8 @@ class Timesheet(models.Model):
     color = fields.Integer('Color Index',
                            default=0)
 
+    display_name = fields.Char(compute='_compute_display_name', store=True)
+
     _sql_constraints = [
         ('user_uniq', 'unique(user_id,date)', '同一个人一天只能创建一个工作日志')
     ]
@@ -355,6 +357,12 @@ class Timesheet(models.Model):
         for s in self:
             ret.append((s.id, '%s %s' % (s.user_id.name, s.date)))
         return ret
+
+    @api.depends('user_id', 'user_id.name', 'date')
+    def _compute_display_name(self):
+        '''显示完整的任务名称'''
+        for record in self:
+            record.display_name = '%s %s' % (record.user_id.name, record.date)
 
 
 class Timeline(models.Model):

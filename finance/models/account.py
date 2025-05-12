@@ -119,6 +119,7 @@ class FinanceAccount(models.Model):
 
         return data
 
+    display_name = fields.Char(compute='_compute_display_name', store=True)
     name = fields.Char('名称', required=True)
     code = fields.Char('编码', required=True)
     balance_directions = fields.Selection(
@@ -225,6 +226,19 @@ class FinanceAccount(models.Model):
                 account_name += ' ' + str(line.balance)
             result.append((line.id, account_name))
         return result
+
+    @api.depends('code', 'name')
+    def _compute_display_name(self):
+        """
+         在其他model中用到account时在页面显示 code name balance如：2202 应付账款 当前余额（更有利于会计记账）
+         :return:
+         替代 name_get, 注意原来的 name_get 被name_search使用, 不能删除
+         """
+        for record in self:
+            display_name = record.code + ' ' + record.name
+            if record.env.context.get('show_balance'):
+                display_name += ' ' + str(record.balance)
+
 
     @api.model
     def name_search(self, name, args=None, operator='ilike', limit=100):

@@ -53,6 +53,12 @@ class Goods(models.Model):
                 Goods.code + '_' + Goods.name) or Goods.name))
         return res
 
+    @api.depends('code', 'name')
+    def _compute_display_name(self):
+        '''在many2one字段里显示 编号_名称, 注意原来的 name_get 被name_search使用, 不能删除'''
+        for record in self:
+            record.display_name= record.code and (record.code + '_' + record.name) or record.name
+
     @api.model
     def name_search(self, name='', args=None, operator='ilike', limit=100):
         '''在many2one字段中支持按编号搜索'''
@@ -94,6 +100,8 @@ class Goods(models.Model):
         if self.code and 'code' not in default:
             default.update(code=_('%s (copy)') % (self.code))
         return super(Goods, self).copy(default=default)
+
+    display_name = fields.Char(compute='_compute_display_name', store=True)
 
     code = fields.Char('编号')
     name = fields.Char('名称', required=True, copy=False)

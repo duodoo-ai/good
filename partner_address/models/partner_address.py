@@ -199,6 +199,23 @@ class PartnerAddress(models.Model):
                                    ondelete='restrict',
                                    domain=[('type', '=', 'address_func')])
 
+    display_name = fields.Char(compute='_compute_display_name', store=True)
+
+    @api.depends('province_id', 'province_id.name',
+                 'city_id', 'city_id.city_name',
+                 'county_id', 'county_id.county_name',
+                 'town',
+                 'detail_address')
+    def _compute_display_name(self):
+        ''' 计算完整地址 显示, 注意原来的 name_get 被name_search使用, 不能删除'''
+        for adds in self:
+            adds.display_name = '%s%s%s%s%s' % (
+                adds.province_id and adds.province_id.name or '',
+                adds.city_id and adds.city_id.city_name or '',
+                adds.county_id and adds.county_id.county_name or '',
+                adds.town or '',
+                adds.detail_address or '')
+
     def name_get(self):
         res = []
         for adds in self:

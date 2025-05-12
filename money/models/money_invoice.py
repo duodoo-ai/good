@@ -31,6 +31,15 @@ class MoneyInvoice(models.Model):
                      and invoice.bill_number or invoice.name))
         return res
 
+    @api.depends('bill_number', 'name')
+    def _compute_display_name(self):
+        '''在many2one字段里有order则显示单号否则显示名称_票号,  注意原来的 name_get 被name_search使用, 不能删除'''
+        for record in self:
+            if self.env.context.get('order'):
+                record.display_name = record.name
+            else:
+                record.display_name  = record.bill_number and (record.name + '_' + record.bill_number) or record.name
+
     @api.depends('date_due', 'to_reconcile')
     def compute_overdue(self):
         """
@@ -66,6 +75,7 @@ class MoneyInvoice(models.Model):
                                  required=True,
                                  ondelete='restrict',
                                  help='该单据对应的业务伙伴')
+    display_name = fields.Char(compute='_compute_display_name', store=True)
     name = fields.Char(string='前置单据编号', copy=False,
                        readonly=True, required=True,
                        help='该结算单编号，取自生成结算单的采购入库单和销售入库单')

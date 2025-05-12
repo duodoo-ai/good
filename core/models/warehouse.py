@@ -16,7 +16,7 @@ class Warehouse(models.Model):
         ('production', '生产'),
         ('others', '其他'),
     ]
-
+    display_name = fields.Char(compute='_compute_display_name', store=True)
     name = fields.Char('名称', required=True)
     code = fields.Char('编号')
     type = fields.Selection(WAREHOUSE_TYPE, '类型', default='stock')
@@ -61,6 +61,12 @@ class Warehouse(models.Model):
                         (Warehouse.code, Warehouse.name)))
 
         return res
+
+    @api.depends('code', 'name')
+    def _compute_display_name(self):
+        '''将仓库显示为 [编号]名字 的形式,  注意原来的 name_get 被name_search使用, 不能删除'''
+        for record in self:
+            record.display_name= record.code and (record.code + '_' + record.name) or record.name
 
     def get_warehouse_by_type(self, _type, need_user_ids=True):
         '''返回指定类型的第一个仓库'''
