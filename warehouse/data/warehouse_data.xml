@@ -42,8 +42,8 @@
             <field name='code'>others</field>
             <field name='type'>others</field>
         </record>
-         <record id="base.main_company" model="res.company">
-            <field name="is_enable_negative_stock">True</field>
+        <record id="base.main_company" model="res.company">
+            <field name="is_enable_negative_stock">False</field>
         </record>
 
         <!--默认黑名单列表-->
