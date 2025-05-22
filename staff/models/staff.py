@@ -20,9 +20,9 @@ class ResUsers(models.Model):
     @api.depends('staff_ids')
     def _compute_staff_id(self):
         for line in self:
-            self.staff_id = False
-            if self.staff_ids and len(self.staff_ids)==1:
-                self.staff_id = self.staff_ids[0].id
+            line.staff_id = False
+            if line.staff_ids and len(line.staff_ids)==1:
+                line.staff_id = line.staff_ids[0].id
 
     def _search_company_staff(self, operator, value):
         staff = self.env['staff'].search([
