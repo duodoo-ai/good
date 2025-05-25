@@ -381,3 +381,29 @@ class Staff(models.Model):
         if vals.get('user_id'):
             vals.update(self._sync_user(self.env['res.users'].browse(vals['user_id'])))
         return super().write(vals)
+
+    def name_get(self):
+        result = []
+        for record in self:
+            if record.work_no and record.name:
+                result.append((record.id, '[' + record.work_no + ']' + record.name))
+            elif record.name and (not record.work_no):
+                result.append((record.id, record.name))
+        return result
+
+    @api.model
+    def _name_search(self, name, args=None, operator='ilike', limit=100, name_get_uid=None):
+        args = args or []
+        staff_ids = []
+        if name:
+            staff_ids = self._search(['|', ('work_no', '=', name), ('name', '=', name)] + args, limit=limit,
+                                        access_rights_uid=name_get_uid)
+        if not staff_ids:
+            staff_ids = self._search(['|', ('work_no', operator, name), ('name', operator, name)] + args, limit=limit,
+                                        access_rights_uid=name_get_uid)
+        return staff_ids
+
+    @api.depends('work_no', 'name')
+    def _compute_display_name(self):
+        for line in self:
+            line.display_name = (line.work_no and '[' + line.work_no + ']' or '') + line.name

@@ -235,9 +235,9 @@ class FinanceAccount(models.Model):
          替代 name_get, 注意原来的 name_get 被name_search使用, 不能删除
          """
         for record in self:
-            display_name = record.code + ' ' + record.name
+            record.display_name = record.code + ' ' + record.name
             if record.env.context.get('show_balance'):
-                display_name += ' ' + str(record.balance)
+                record.display_name += ' ' + str(record.balance)
 
 
     @api.model
