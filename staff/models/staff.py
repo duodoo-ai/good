@@ -392,16 +392,14 @@ class Staff(models.Model):
         return result
 
     @api.model
-    def _name_search(self, name, args=None, operator='ilike', limit=100, name_get_uid=None):
+    def name_search(self, name, args=None, operator='ilike', limit=100):
         args = args or []
         staff_ids = []
         if name:
-            staff_ids = self._search(['|', ('work_no', '=', name), ('name', '=', name)] + args, limit=limit,
-                                        access_rights_uid=name_get_uid)
+            staff_ids = self.search(['|', ('work_no', '=', name), ('name', '=', name)] + args, limit=limit)
         if not staff_ids:
-            staff_ids = self._search(['|', ('work_no', operator, name), ('name', operator, name)] + args, limit=limit,
-                                        access_rights_uid=name_get_uid)
-        return staff_ids
+            staff_ids = self.search(['|', ('work_no', operator, name), ('name', operator, name)] + args, limit=limit)
+        return staff_ids.name_get()
 
     @api.depends('work_no', 'name')
     def _compute_display_name(self):
